@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="kuvat/wm28-m-480.avif 480w, kuvat/wm28-m-800.avif 800w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="kuvat/wm28-h-640.avif 640w, kuvat/wm28-h-960.avif 960w, kuvat/wm28-h-1280.avif 1280w, kuvat/wm28-h-1600.avif 1600w, kuvat/wm28-h-2048.avif 2048w" imagesizes="(min-width: 1001px) 58vw, 100vw" fetchpriority="high">
+<title>Kalusto: pikkubussista 60-paikkaiseen Espoon varikolta | Åbergin Linja (konseptidemo)</title>
+<meta name="description" content="Pikkubussit, midibussit, turistibussit ja kaupunkibussit. Volvo, Scania ja Mercedes.">
+<link rel="preload" href="fontit/InterTight-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="theme-color" content="#0c1b2b">
+<link rel="canonical" href="https://demo.sinoetic.com/abergin-linja/kalusto.html">
+<meta property="og:url" content="https://demo.sinoetic.com/abergin-linja/kalusto.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fi_FI">
+<meta property="og:site_name" content="Åbergin Linja">
+<meta property="og:title" content="Kalusto: pikkubussista 60-paikkaiseen Espoon varikolta | Åbergin Linja (konseptidemo)">
+<meta property="og:description" content="Pikkubussit, midibussit, turistibussit ja kaupunkibussit. Volvo, Scania ja Mercedes.">
+<meta property="og:image" content="https://demo.sinoetic.com/abergin-linja/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="sivusto.css?v=d9df0f7c97">
+<style>
+/* käytännön kysymykset (arvio 5): kuva, faktat ja nappi tarjouspyyntöön */
+.kysymykset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.kys{display:flex;flex-direction:column;border:1px solid var(--raja);border-radius:var(--sade);overflow:hidden;background:#fff}
+.kys-kuva{margin:0;aspect-ratio:3/2;background:var(--pohja);overflow:hidden}
+.kys-kuva img{width:100%;height:100%;object-fit:cover;display:block}
+.kys-kuvake{width:100%;height:100%;display:grid;place-items:center;background:var(--sin)}
+.kys-kuvake svg{width:min(34%,120px);height:auto;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.kys-kuvake svg circle{fill:#fff;stroke:none}
+.kys-teksti{display:flex;flex-direction:column;gap:12px;padding:20px 22px 22px;flex:1}
+.kys-teksti h3{font-size:clamp(19px,1.6vw,22px);letter-spacing:-.02em}
+.kys-faktat{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
+.kys-faktat b{display:block;font-weight:700}
+.kys-faktat span{color:var(--muste)}
+.kys-teksti p{color:var(--harmaa);font-size:15px}
+.kys-teksti .nappi{margin-top:auto;align-self:flex-start;white-space:normal;text-align:left}
+@media (max-width:1000px){.kysymykset{grid-template-columns:minmax(0,1fr)}.kys{flex-direction:row}.kys-kuva{flex:0 0 38%;aspect-ratio:auto}}
+@media (max-width:620px){.kys{flex-direction:column}.kys-kuva{aspect-ratio:3/2}}
+/* kalustosivu: luvut */
+.kalusto-luvut{padding-bottom:0}
+/* näyttely */
+.n-otsake{display:block;margin-bottom:28px}
+.n-saadin{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:40px;align-items:start;margin-top:28px;padding:22px 26px;border-radius:var(--sade);background:var(--pohja)}
+.n-saadin>label,.n-saadin>input,.n-saadin>.n-tulos{grid-column:1}
+.n-saadin label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;gap:12px}
+.n-saadin output{font-size:38px;font-weight:750;letter-spacing:-.04em;color:var(--yo);line-height:1;white-space:nowrap}
+.n-saadin output small{font-size:15px;font-weight:600;color:var(--harmaa);letter-spacing:0;margin-left:6px}
+.n-saadin input{width:100%;margin:16px 0 4px;accent-color:var(--sin);height:28px}
+.n-tulos{font-weight:600;font-size:16px;min-height:1.5em}
+.n-tulos b{color:var(--sin)}
+.n-tulos .n-tavara{display:block;margin-top:4px;font-weight:400;font-size:14px;color:var(--harmaa)}
+.n-toiveet{grid-column:2;grid-row:1 / span 3;border:0;border-left:1px solid var(--raja);margin:0;padding:0 0 0 40px;display:block;min-width:0}
+.n-toiveet legend{float:left;width:100%;padding:0;margin-bottom:12px;font-weight:700}
+.n-toiveet .valinnat{clear:both;gap:8px}
+.n-toiveet small{display:block;margin-top:12px}
+@media (max-width:760px){.n-saadin{grid-template-columns:minmax(0,1fr)}.n-toiveet{grid-column:1;grid-row:auto;border-left:0;border-top:1px solid var(--raja);padding:14px 0 0;margin-top:14px}}
+.n-toiveet .valinnat label{display:inline-flex;justify-content:flex-start;align-items:center;gap:8px;padding:8px 13px;font-size:14.5px;font-weight:600;background:#fff;min-height:42px}
+.n-toiveet .valinnat input{width:18px;height:18px;margin:0;flex:none}
+.n-toiveet small{color:var(--harmaa);font-size:13.5px;font-weight:550}
+.n-tabit{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.n-tabit [role=tab]{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;border:1.5px solid var(--raja);border-radius:14px;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s;min-height:64px}
+.n-tabit [role=tab]:hover{border-color:#b8c6d6}
+.n-tabit [role=tab][aria-selected=true]{border-color:var(--sin);background:#f4f8fc;box-shadow:0 12px 30px -22px rgba(56,100,146,.9)}
+.n-tabit [role=tab]:focus-visible{outline:3px solid var(--sin);outline-offset:2px}
+.nt-kuva{flex:0 0 auto;width:64px;aspect-ratio:3/2;border-radius:9px;overflow:hidden;background:var(--pohja)}
+.nt-kuva img{width:100%;height:100%;object-fit:cover;display:block}
+.nt-teksti{display:flex;flex-direction:column;min-width:0}
+.nt-teksti b{font-size:15.5px;line-height:1.2;white-space:nowrap}
+@media (min-width:1001px) and (max-width:1440px){.nt-kuva{width:48px}.n-tabit [role=tab]{gap:10px}}
+@media (max-width:420px){.nt-teksti b{white-space:normal;font-size:14.5px;overflow-wrap:anywhere}}
+.nt-teksti small{font-size:13px;color:var(--harmaa);font-weight:600;margin-top:2px}
+.n-paneeli{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.n-paneeli[hidden]{display:none}
+.liike .n-paneeli{animation:n-esiin .45s ease}
+@keyframes n-esiin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.n-lava{min-width:0}
+.n-iso{position:relative;display:block;width:100%;padding:0;border:0;border-radius:20px;overflow:hidden;aspect-ratio:3/2;background:var(--pohja);cursor:zoom-in}
+.n-iso img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .35s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.n-iso img.vaihto{opacity:.25}
+.liike .n-iso:hover img{transform:scale(1.035)}
+.n-iso:focus-visible{outline:3px solid var(--sin);outline-offset:3px}
+.n-suurenna{position:absolute;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px -8px rgba(12,27,43,.6)}
+.n-suurenna svg{width:20px;height:20px;fill:none;stroke:var(--yo);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.n-pienet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.n-pieni{padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;aspect-ratio:3/2;background:var(--pohja);cursor:pointer;opacity:.72;transition:opacity .2s,border-color .2s}
+.n-pieni img{width:100%;height:100%;object-fit:cover;display:block}
+.n-pieni:hover{opacity:1}
+.n-pieni[aria-pressed=true]{opacity:1;border-color:var(--sin)}
+.n-pieni:focus-visible{outline:3px solid var(--sin);outline-offset:2px}
+.n-tiedot{padding-top:6px}
+.n-koko{display:flex;align-items:baseline;gap:10px}
+.n-koko strong{font-size:clamp(46px,5vw,64px);font-weight:750;letter-spacing:-.045em;line-height:1;color:var(--yo)}
+.n-koko>span{font-size:15px;font-weight:700;color:var(--harmaa);text-transform:uppercase;letter-spacing:.06em}
+.n-tiedot h3{font-size:clamp(24px,2.2vw,30px);margin-top:8px}
+.n-varusteet{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.n-varusteet li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px;min-width:0}
+.n-ik{flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:var(--pohja);display:flex;align-items:center;justify-content:center}
+.n-ik svg{width:19px;height:19px;fill:none;stroke:var(--sin);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.n-ik--teksti{font-size:12px;font-weight:800;color:var(--sin);letter-spacing:.02em}
+.n-hyva{margin-top:24px;padding:16px 18px;border-radius:14px;background:#fff8cc;border-left:4px solid var(--kelta)}
+.n-hyva b{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--yo)}
+.n-hyva p{margin-top:4px;font-size:15.5px;line-height:1.5}
+.n-tiedot .nappi{margin-top:26px;max-width:100%;white-space:normal;text-align:left;line-height:1.2;height:auto;min-height:52px;padding-top:10px;padding-bottom:10px}
+#nayttely button.nappi,.kaupunki button.nappi{font-family:var(--f);border:0;cursor:pointer}
+/* kaupunkibussit ja video */
+.kaupunki .kaksi{align-items:center}
+.kaupunki-lista{list-style:none;margin:26px 0 30px;padding:0;display:grid;gap:12px}
+.kaupunki-lista li{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px}
+.kaupunki-lista svg{flex:0 0 auto;width:26px;height:26px;padding:5px;border-radius:50%;background:var(--kelta);fill:none;stroke:var(--yo);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.video{position:relative;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:720/408;background:#000;box-shadow:0 30px 70px -30px rgba(0,0,0,.7)}
+.video video{width:100%;height:100%;object-fit:cover;display:block}
+.video-nappi{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:999px;background:rgba(12,27,43,.78);color:#fff;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.video-nappi svg{width:18px;height:18px;fill:#fff;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.video-nappi .vn-tauko svg{fill:none}
+.video-nappi .vn-tauko,.video-nappi.soi .vn-toista{display:none}
+.video-nappi.soi .vn-tauko{display:inline-flex}
+.video-nappi:focus-visible{outline:3px solid var(--kelta);outline-offset:2px}
+/* hyvä tietää -ruudukko */
+.hyva{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(210px,auto);gap:14px;
+ grid-template-areas:"a a b c" "a a d c" "e e f g" "h h i j"}
+.h-a{grid-area:a}.h-b{grid-area:b}.h-c{grid-area:c}.h-d{grid-area:d}.h-e{grid-area:e}.h-f{grid-area:f}.h-g{grid-area:g}.h-h{grid-area:h}.h-i{grid-area:i}.h-j{grid-area:j}
+.h-ruutu{position:relative;margin:0;border-radius:18px;overflow:hidden;min-width:0}
+.h-kuva{background:var(--yo)}
+.h-kuva button{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.h-kuva img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.liike .h-kuva:hover img{transform:scale(1.04)}
+.h-kuva button:focus-visible{outline:3px solid var(--kelta);outline-offset:-3px}
+.h-kuva figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 18px;background:linear-gradient(transparent,rgba(12,27,43,.85));color:#fff;font-weight:600;font-size:15.5px;line-height:1.4;pointer-events:none}
+.h-vuosi strong{display:block;font-size:clamp(34px,3.4vw,46px);font-weight:750;letter-spacing:-.04em;line-height:1;color:var(--kelta);margin-bottom:6px}
+
+.h-fakta{display:flex;flex-direction:column;justify-content:flex-end;padding:22px 22px 20px;background:#fff;box-shadow:0 1px 0 var(--raja)}
+.h-fakta strong{font-size:clamp(30px,3.2vw,46px);font-weight:750;letter-spacing:-.04em;line-height:1;color:var(--yo)}
+.h-fakta p{margin-top:10px;font-size:15px;line-height:1.5;color:var(--harmaa)}
+.h--kelta{background:var(--kelta)}
+.h--kelta p{color:var(--yo)}
+.h--tumma{background:var(--yo)}
+.h--tumma strong{color:var(--kelta);font-size:clamp(24px,2.2vw,30px);letter-spacing:-.02em}
+.h--tumma p{color:#c9d3df}
+.h--sana strong{font-size:clamp(21px,1.9vw,26px);letter-spacing:-.02em;line-height:1.15}
+/* katselin */
+.katselin{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#060e17;color:#fff;overflow:hidden}
+.katselin::backdrop{background:rgba(6,14,23,.6)}
+.katselin[open]{display:flex;align-items:center;justify-content:center}
+.katselin figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:calc(100vw - 150px)}
+.katselin img{max-width:100%;max-height:calc(100dvh - 120px);width:auto;height:auto;border-radius:12px;display:block}
+.katselin figcaption{display:flex;gap:16px;align-items:baseline;font-weight:600;font-size:15px;color:#dbe3ec}
+.k-laskuri{color:#8fa0b3;font-variant-numeric:tabular-nums}
+.katselin button{position:absolute;width:52px;height:52px;border:0;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff}
+.katselin button:hover{background:rgba(255,255,255,.22)}
+.katselin button:focus-visible{outline:3px solid var(--kelta);outline-offset:2px}
+.katselin button svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.k-sulje{top:18px;right:18px}
+.k-edel{left:18px;top:50%;transform:translateY(-50%)}
+.k-seur{right:18px;top:50%;transform:translateY(-50%)}
+.katselin.yksi .k-edel,.katselin.yksi .k-seur,.katselin.yksi .k-laskuri{display:none}
+@media (max-width:1000px){
+ .n-otsake{grid-template-columns:1fr;align-items:start;gap:24px}
+ .n-tabit{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .n-paneeli{grid-template-columns:minmax(0,1fr)}
+ .hyva{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(170px,auto);grid-template-areas:"a a" "b c" "d c" "e e" "f g" "h h" "i j"}
+ .h-a{min-height:260px}
+ .h-h{min-height:240px}
+}
+@media (max-width:640px){
+ .n-tabit{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .n-tabit [role=tab]{padding:8px;gap:8px;min-height:56px}
+ .n-tabit [role=tab]:last-child{grid-column:1/-1}
+ .nt-kuva{width:42px}
+ .nt-teksti b{font-size:14.5px;white-space:nowrap}
+ .nt-teksti small{font-size:12.5px;white-space:nowrap}
+ .n-iso{border-radius:16px}
+ .n-pienet{gap:8px}
+ .n-varusteet{grid-template-columns:1fr}
+ .n-saadin{padding:20px}
+ .n-saadin output{font-size:32px}
+ .h-fakta{padding:18px 16px 16px}
+ .h-fakta p{font-size:14px}
+ .h-kuva figcaption{padding:40px 16px 14px;font-size:14.5px}
+ .katselin figure{max-width:100vw}
+ .katselin img{border-radius:0;max-height:calc(100dvh - 160px)}
+ .k-edel,.k-seur{top:auto;bottom:18px;transform:none}
+ .k-edel{left:calc(50% - 64px)}
+ .k-seur{right:calc(50% - 64px)}
+ .katselin figcaption{padding:0 16px;flex-direction:column;gap:2px;align-items:center;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){.n-iso img,.h-kuva img{transition:none}}
+</style>
+</head>
+<body>
+<a class="ohita" href="#sisalto">Siirry sisältöön</a>
+<p class="demopalkki">Epävirallinen konseptidemo – ei Bus Travel Åbergin Linja Oy:n virallinen sivusto. Tiedot poimittu bustravel.fi-sivuilta 10.11.2026.</p>
+<header class="top">
+  <div class="wrap">
+    <a class="merkki" href="index.html" aria-label="Åbergin Linja, etusivu"><img src="merkit/logo.webp" width="234" height="24" alt="Åbergin Linja"></a>
+    <button class="valikko-nappi" type="button" aria-expanded="false" aria-controls="valikko" aria-label="Valikko" data-auki='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>' data-kiinni='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav id="valikko" aria-label="Päävalikko"><div class="pv"><a href="index.html#palvelut">Palvelut<svg class="alas" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="pv-lista"><div><a href="tapahtumat.html">Tapahtumat ja yritykset</a><a href="lentokenttakuljetukset.html">Lentokenttäkuljetukset</a><a href="urheiluseurat.html">Urheiluseurat</a><a href="retket.html">Retket, koulut ja juhlat</a><a href="haakuljetukset.html">Hääkuljetukset</a><a href="linjaliikenne.html">Linjaliikenne</a></div></div></div><a href="kalusto.html" aria-current="page">Kalusto</a><a href="referenssit.html">Referenssit</a><a href="yritys.html">Yritys</a><a href="yhteystiedot.html">Yhteystiedot</a></nav>
+    <span class="kielet"><a class="kieli" href="sv.html" lang="sv" hreflang="sv">SV</a><a class="kieli" href="en.html" lang="en" hreflang="en">EN</a></span>
+    <a class="puh" href="tel:+35898842589" data-lahteet="tarjouspyynto-05"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><span class="nw">09-884 2589</span></span></a>
+    <a class="nappi nappi--kelta" href="tarjous.html" data-kone><span>Pyydä tarjous</span></a>
+  </div>
+</header>
+<main id="sisalto">
+<section class="alahero ah" aria-labelledby="h1">
+  <figure class="ah-kuva"><picture data-hero><source media="(max-width: 760px)" type="image/avif" srcset="kuvat/wm28-m-480.avif 480w, kuvat/wm28-m-800.avif 800w" sizes="100vw"><source media="(max-width: 760px)" srcset="kuvat/wm28-m-480.webp 480w, kuvat/wm28-m-800.webp 800w" sizes="100vw"><source type="image/avif" srcset="kuvat/wm28-h-640.avif 640w, kuvat/wm28-h-960.avif 960w, kuvat/wm28-h-1280.avif 1280w, kuvat/wm28-h-1600.avif 1600w, kuvat/wm28-h-2048.avif 2048w" sizes="(min-width: 1001px) 58vw, 100vw"><img src="kuvat/wm28-h-1280.webp" srcset="kuvat/wm28-h-640.webp 640w, kuvat/wm28-h-960.webp 960w, kuvat/wm28-h-1280.webp 1280w, kuvat/wm28-h-1600.webp 1600w, kuvat/wm28-h-2048.webp 2048w" sizes="(min-width: 1001px) 58vw, 100vw" width="1280" height="853" alt="Åbergin Linjan keltainen Volvo-turistibussi taukopaikan pihalla männikön edessä" style="--kd:50% 50%;--kp:50% 50%" fetchpriority="high" decoding="async"></picture><figcaption class="kt" data-lahteet="ulk-commons-01">Volvo 9700, auto 28<span>Kuva: <a href="https://commons.wikimedia.org/wiki/User:VynedJ" rel="noopener" target="_blank">VynedJ</a> / <a href="https://commons.wikimedia.org/wiki/File:%C3%85bergin_Linja_28_20260407.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>. Kuvaa on pienennetty ja rajattu.</span></figcaption></figure>
+  <div class="wrap ah-sis"><div class="ah-teksti">
+      <p class="murut"><a href="index.html">Etusivu</a> / Kalusto</p>
+      <p class="silma" data-lahteet="kalusto-04">Bussi kaikkiin tarpeisiin</p>
+      <h1 id="h1">Kalusto</h1>
+      <p class="ingressi" data-lahteet="yritys-05 kalusto-08 kalusto-11 kalusto-04 kalusto-06">Noin 30 bussia: pikkubusseista 60-paikkaisiin sekä kaupunkibusseja tapahtuma- ja esteettömiin kuljetuksiin. Volvon, Scanian ja Mercedeksen linja-autoja.</p>
+      <div class="napit"><a class="nappi nappi--kelta" href="tarjous.html" data-kone data-paatoiminto><span>Pyydä tarjous</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="nappi nappi--haamu" href="tel:+35898842589"><span>Soita <span class="nw">09-884 2589</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a></div>
+      <nav class="oikopolut" aria-label="Siirry kohtaan"><span>Siirry kohtaan</span><ul><li><a href="#bussit">Bussikoot</a></li><li><a href="#vertailu">Varusteet</a></li><li><a href="#kysymykset">Tavaratila</a></li><li><a href="#esteettomyys">Esteettömyys</a></li></ul></nav>
+  </div></div>
+</section><section class="osio" id="bussit" aria-labelledby="bussit-ots">
+  <div class="wrap" id="nayttely">
+    <div class="n-otsake">
+      <div><p class="silma">Tutustukaa busseihin</p><h2 id="bussit-ots">Valitkaa bussi ryhmänne mukaan</h2><p class="johdanto" data-lahteet="kalusto-06 kalusto-08 kalusto-11">Volvon, Scanian ja Mercedeksen valmistamia linja-autoja pikkubusseista 60-paikkaisiin.</p></div>
+      <div class="n-saadin">
+        <label for="n-maara"><span>Montako teitä on?</span><output id="n-luku" for="n-maara">34<small>matkustajaa</small></output></label>
+        <input id="n-maara" type="range" min="1" max="61" value="34" aria-describedby="n-tulos">
+        <p class="n-tulos" id="n-tulos" aria-live="polite" data-sopii="on sopivin koko." data-tavara="Honka-bussissa on isot tavaratilat. Myynti valitsee auton tavaratilan mukaan." data-yli="Isommalle ryhmälle useampi bussi: omalla kalustolla kuljetetaan useamman sadan henkilön kuljetukset samaan aikaan." data-lahteet="laatu-ja-ymparisto-04"></p>
+        <fieldset class="n-toiveet" data-toivevalinnat><legend>Toiveet bussille</legend><div class="valinnat"><label><input type="checkbox" value="Pöytäryhmä">Pöytäryhmä</label><label><input type="checkbox" value="Paljon tavaratilaa">Paljon tavaratilaa</label><label><input type="checkbox" value="WC">WC</label></div><small>Toiveet siirtyvät tarjouspyyntöön, ja myynti vahvistaa ne tarjouksessa.</small></fieldset>
+      </div>
+    </div>
+    <div class="n-tabit" role="tablist" aria-label="Bussit"><button type="button" role="tab" id="nt-pikku" aria-controls="np-pikku" aria-selected="false" tabindex="-1" data-max="16" data-nimi="Pikkubussi"><span class="nt-kuva"><img src="kalusto/pikku-sivu-675.webp" srcset="kalusto/pikku-sivu-400.webp 400w, kalusto/pikku-sivu-675.webp 675w" sizes="72px" width="675" height="450" alt="" loading="lazy" decoding="async"></span><span class="nt-teksti"><b data-lahteet="pikkubussi-01 etusivu-25">Pikkubussi</b><small data-lahteet="pikkubussi-03"><span class="nw">13–16</span> paikkaa</small></span></button><button type="button" role="tab" id="nt-midi" aria-controls="np-midi" aria-selected="true" tabindex="0" data-max="34" data-nimi="30–34-paikkainen"><span class="nt-kuva"><img src="kalusto/midi-ulko-800.webp" srcset="kalusto/midi-ulko-400.webp 400w, kalusto/midi-ulko-800.webp 800w, kalusto/midi-ulko-1200.webp 1200w, kalusto/midi-ulko-1600.webp 1600w" sizes="72px" width="800" height="533" alt="" loading="lazy" decoding="async"></span><span class="nt-teksti"><b data-lahteet="30-paikkainen-midibussi-01 30-paikkainen-midibussi-03"><span class="nw">30–34</span>-<wbr>paikkainen</b></span></button><button type="button" role="tab" id="nt-b50" aria-controls="np-b50" aria-selected="false" tabindex="-1" data-max="54" data-nimi="49–54-paikkainen"><span class="nt-kuva"><img src="kalusto/b50-sivu-675.webp" srcset="kalusto/b50-sivu-400.webp 400w, kalusto/b50-sivu-675.webp 675w" sizes="72px" width="675" height="450" alt="" loading="lazy" decoding="async"></span><span class="nt-teksti"><b data-lahteet="50-paikkainen-01 50-paikkainen-03"><span class="nw">49–54</span>-<wbr>paikkainen</b></span></button><button type="button" role="tab" id="nt-iso" aria-controls="np-iso" aria-selected="false" tabindex="-1" data-max="60" data-nimi="Iso bussi"><span class="nt-kuva"><img src="kalusto/iso-sivu-675.webp" srcset="kalusto/iso-sivu-400.webp 400w, kalusto/iso-sivu-675.webp 675w" sizes="72px" width="675" height="450" alt="" loading="lazy" decoding="async"></span><span class="nt-teksti"><b data-lahteet="60-paikkainen-iso-bussi-01 etusivu-25">Iso bussi</b><small data-lahteet="60-paikkainen-iso-bussi-02"><span class="nw">57–60</span> paikkaa</small></span></button><button type="button" role="tab" id="nt-honka" aria-controls="np-honka" aria-selected="false" tabindex="-1" data-max="49" data-nimi="Honka-bussi" data-erikois="1"><span class="nt-kuva"><img src="kalusto/honka-ulko-600.webp" srcset="kalusto/honka-ulko-400.webp 400w, kalusto/honka-ulko-600.webp 600w" sizes="72px" width="600" height="400" alt="" loading="lazy" decoding="async"></span><span class="nt-teksti"><b data-lahteet="honka-bussi-01">Honka-bussi</b><small data-lahteet="honka-bussi-02">49 paikkaa</small></span></button></div>
+    <div class="n-paneeli" role="tabpanel" id="np-pikku" aria-labelledby="nt-pikku" hidden>
+  <div class="n-lava">
+    <button type="button" class="n-iso" data-i="0" data-iso="kalusto/pikku-sivu-koko.webp" data-alt="Pikkubussi sivulta" aria-label="Suurenna kuva: Pikkubussi sivulta"><img src="kalusto/pikku-sivu-675.webp" srcset="kalusto/pikku-sivu-400.webp 400w, kalusto/pikku-sivu-675.webp 675w" sizes="(min-width: 1000px) 700px, 100vw" width="675" height="450" alt="Pikkubussi sivulta" loading="lazy" decoding="async"><span class="n-suurenna" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span></button>
+    <div class="n-pienet"><button type="button" class="n-pieni" aria-pressed="true" data-i="0" data-iso="kalusto/pikku-sivu-koko.webp" data-alt="Pikkubussi sivulta"><img src="kalusto/pikku-sivu-675.webp" srcset="kalusto/pikku-sivu-400.webp 400w, kalusto/pikku-sivu-675.webp 675w" sizes="(min-width: 1000px) 120px, 25vw" width="675" height="450" alt="Pikkubussi sivulta" loading="lazy" decoding="async"></button><button type="button" class="n-pieni" aria-pressed="false" data-i="1" data-iso="kalusto/pikku-ulko-koko.webp" data-alt="Musta pikkubussi edestä"><img src="kalusto/pikku-ulko-700.webp" srcset="kalusto/pikku-ulko-400.webp 400w, kalusto/pikku-ulko-700.webp 700w" sizes="(min-width: 1000px) 120px, 25vw" width="700" height="467" alt="Musta pikkubussi edestä" loading="lazy" decoding="async"></button><button type="button" class="n-pieni" aria-pressed="false" data-i="2" data-iso="kalusto/pikku-kaytava-koko.webp" data-alt="Pikkubussin siniset istuimet ja käytävä"><img src="kalusto/pikku-kaytava-800.webp" srcset="kalusto/pikku-kaytava-400.webp 400w, kalusto/pikku-kaytava-800.webp 800w, kalusto/pikku-kaytava-1050.webp 1050w" sizes="(min-width: 1000px) 120px, 25vw" width="800" height="533" alt="Pikkubussin siniset istuimet ja käytävä" loading="lazy" decoding="async"></button><button type="button" class="n-pieni" aria-pressed="false" data-i="3" data-iso="kalusto/pikku-poyta-koko.webp" data-alt="Pikkubussin pöytäryhmä ikkunan vieressä"><img src="kalusto/pikku-poyta-800.webp" srcset="kalusto/pikku-poyta-400.webp 400w, kalusto/pikku-poyta-800.webp 800w, kalusto/pikku-poyta-1050.webp 1050w" sizes="(min-width: 1000px) 120px, 25vw" width="800" height="533" alt="Pikkubussin pöytäryhmä ikkunan vieressä" loading="lazy" decoding="async"></button></div>
+  </div>
+  <div class="n-tiedot">
+    <p class="n-koko"><strong data-lahteet="pikkubussi-03"><span class="nw">13–16</span></strong><span>paikkaa</span></p>
+    <h3 data-lahteet="pikkubussi-01 etusivu-25">Pikkubussi</h3>
+    <p class="n-var-ots">Varusteet tässä kokoluokassa</p>
+    <ul class="n-varusteet" data-lahteet="pikkubussi-04 pikkubussi-05 pikkubussi-06 pikkubussi-07 pikkubussi-08"><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h18l-2 3H5zM7 11v9M17 11v9"/></svg></span><span>Pöytäryhmä</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg></span><span>Ilmastointi</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M9 6v2M9 13v3"/></svg></span><span>Jääkaappi</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5V6M12 3.5V6"/></svg></span><span>Buscafe</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="6" rx="2"/><path d="M12 9v6M1.5 12H4M20 12h2.5"/></svg></span><span>Turvavyöt</span></li></ul>
+    <p class="n-vahv">Varustus vaihtelee autoittain. Vahvistamme ryhmällenne välttämättömät varusteet tarjouksessa.</p>
+    <div class="n-hyva"><b>Hyvä tietää</b><p data-lahteet="etusivu-25">Lyhyt kuljetus pikkubussilla maksaa alle 200 euroa.</p></div>
+    <button class="nappi nappi--sin" type="button" data-kone data-toive="Pikkubussi" data-max="16"><span>Pyydä tarjous: Pikkubussi</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</div><div class="n-paneeli" role="tabpanel" id="np-midi" aria-labelledby="nt-midi">
+  <div class="n-lava">
+    <button type="button" class="n-iso" data-i="0" data-iso="kalusto/midi-ulko-koko.webp" data-alt="Keltainen midibussi pellon laidalla illalla" aria-label="Suurenna kuva: Keltainen midibussi pellon laidalla illalla"><img src="kalusto/midi-ulko-800.webp" srcset="kalusto/midi-ulko-400.webp 400w, kalusto/midi-ulko-800.webp 800w, kalusto/midi-ulko-1200.webp 1200w, kalusto/midi-ulko-1600.webp 1600w" sizes="(min-width: 1000px) 700px, 100vw" width="800" height="533" alt="Keltainen midibussi pellon laidalla illalla" decoding="async"><span class="n-suurenna" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span></button>
+    <div class="n-pienet"><button type="button" class="n-pieni" aria-pressed="true" data-i="0" data-iso="kalusto/midi-ulko-koko.webp" data-alt="Keltainen midibussi pellon laidalla illalla"><img src="kalusto/midi-ulko-800.webp" srcset="kalusto/midi-ulko-400.webp 400w, kalusto/midi-ulko-800.webp 800w, kalusto/midi-ulko-1200.webp 1200w, kalusto/midi-ulko-1600.webp 1600w" sizes="(min-width: 1000px) 120px, 25vw" width="800" height="533" alt="Keltainen midibussi pellon laidalla illalla" loading="lazy" decoding="async"></button><button type="button" class="n-pieni" aria-pressed="false" data-i="1" data-iso="kalusto/midi-sivu-koko.webp" data-alt="Midibussi moottoritiellä sivulta"><img src="kalusto/midi-sivu-676.webp" srcset="kalusto/midi-sivu-400.webp 400w, kalusto/midi-sivu-676.webp 676w" sizes="(min-width: 1000px) 120px, 25vw" width="676" height="451" alt="Midibussi moottoritiellä sivulta" loading="lazy" decoding="async"></button><button type="button" class="n-pieni" aria-pressed="false" data-i="2" data-iso="kalusto/midi-edesta-koko.webp" data-alt="Midibussi edestä"><img src="kalusto/midi-edesta-424.webp" srcset="kalusto/midi-edesta-424.webp 424w" sizes="(min-width: 1000px) 120px, 25vw" width="424" height="283" alt="Midibussi edestä" loading="lazy" decoding="async"></button></div>
+  </div>
+  <div class="n-tiedot">
+    <p class="n-koko"><strong data-lahteet="30-paikkainen-midibussi-03"><span class="nw">30–34</span></strong><span>paikkaa</span></p>
+    <h3 class="sr" data-lahteet="30-paikkainen-midibussi-01 30-paikkainen-midibussi-03"><span class="nw">30–34</span>-paikkainen</h3>
+    <p class="n-var-ots">Varusteet tässä kokoluokassa</p>
+    <ul class="n-varusteet" data-lahteet="30-paikkainen-midibussi-04 30-paikkainen-midibussi-05 30-paikkainen-midibussi-06 30-paikkainen-midibussi-07 30-paikkainen-midibussi-08 30-paikkainen-midibussi-09 30-paikkainen-midibussi-10"><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h18l-2 3H5zM7 11v9M17 11v9"/></svg></span><span>Sohva- tai pöytäryhmä</span></li><li><span class="n-ik n-ik--teksti" aria-hidden="true">WC</span><span>WC</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg></span><span>Ilmastointi</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg></span><span>USB/220V</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M9 6v2M9 13v3"/></svg></span><span>Jääkaappi</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5V6M12 3.5V6"/></svg></span><span>Buscafe</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="6" rx="2"/><path d="M12 9v6M1.5 12H4M20 12h2.5"/></svg></span><span>Turvavyöt</span></li></ul>
+    <p class="n-vahv">Varustus vaihtelee autoittain. Vahvistamme ryhmällenne välttämättömät varusteet tarjouksessa.</p>
+    
+    <button class="nappi nappi--sin" type="button" data-kone data-toive="30–34-paikkainen" data-max="34"><span>Pyydä tarjous tällä koolla</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</div><div class="n-paneeli" role="tabpanel" id="np-b50" aria-labelledby="nt-b50" hidden>
+  <div class="n-lava">
+    <button type="button" class="n-iso" data-i="0" data-iso="kalusto/b50-sivu-koko.webp" data-alt="Turistibussi sivulta" aria-label="Suurenna kuva: Turistibussi sivulta"><img src="kalusto/b50-sivu-675.webp" srcset="kalusto/b50-sivu-400.webp 400w, kalusto/b50-sivu-675.webp 675w" sizes="(min-width: 1000px) 700px, 100vw" width="675" height="450" alt="Turistibussi sivulta" loading="lazy" decoding="async"><span class="n-suurenna" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span></button>
+    <div class="n-pienet"><button type="button" class="n-pieni" aria-pressed="true" data-i="0" data-iso="kalusto/b50-sivu-koko.webp" data-alt="Turistibussi sivulta"><img src="kalusto/b50-sivu-675.webp" srcset="kalusto/b50-sivu-400.webp 400w, kalusto/b50-sivu-675.webp 675w" sizes="(min-width: 1000px) 120px, 25vw" width="675" height="450" alt="Turistibussi sivulta" loading="lazy" decoding="async"></button><button type="button" class="n-pieni" aria-pressed="false" data-i="1" data-iso="kalusto/b50-ulko-koko.webp" data-alt="Keltainen turistibussi edestä"><img src="kalusto/b50-ulko-700.webp" srcset="kalusto/b50-ulko-400.webp 400w, kalusto/b50-ulko-700.webp 700w" sizes="(min-width: 1000px) 120px, 25vw" width="700" height="467" alt="Keltainen turistibussi edestä" loading="lazy" decoding="async"></button><button type="button" class="n-pieni" aria-pressed="false" data-i="2" data-iso="kalusto/b50-rivit-koko.webp" data-alt="Turistibussin nahkaistuimet"><img src="kalusto/b50-rivit-800.webp" srcset="kalusto/b50-rivit-400.webp 400w, kalusto/b50-rivit-800.webp 800w, kalusto/b50-rivit-1050.webp 1050w" sizes="(min-width: 1000px) 120px, 25vw" width="800" height="533" alt="Turistibussin nahkaistuimet" loading="lazy" decoding="async"></button><button type="button" class="n-pieni" aria-pressed="false" data-i="3" data-iso="kalusto/b50-kaytava-koko.webp" data-alt="Turistibussin istuinrivit kuljettajan suuntaan"><img src="kalusto/b50-kaytava-800.webp" srcset="kalusto/b50-kaytava-400.webp 400w, kalusto/b50-kaytava-800.webp 800w, kalusto/b50-kaytava-1050.webp 1050w" sizes="(min-width: 1000px) 120px, 25vw" width="800" height="533" alt="Turistibussin istuinrivit kuljettajan suuntaan" loading="lazy" decoding="async"></button></div>
+  </div>
+  <div class="n-tiedot">
+    <p class="n-koko"><strong data-lahteet="50-paikkainen-03"><span class="nw">49–54</span></strong><span>paikkaa</span></p>
+    <h3 class="sr" data-lahteet="50-paikkainen-01 50-paikkainen-03"><span class="nw">49–54</span>-paikkainen</h3>
+    <p class="n-var-ots">Varusteet tässä kokoluokassa</p>
+    <ul class="n-varusteet" data-lahteet="50-paikkainen-04 50-paikkainen-05 50-paikkainen-06 50-paikkainen-07 50-paikkainen-08 50-paikkainen-09 50-paikkainen-10"><li><span class="n-ik n-ik--teksti" aria-hidden="true">WC</span><span>WC</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg></span><span>Ilmastointi</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg></span><span>USB/220V</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h18l-2 3H5zM7 11v9M17 11v9"/></svg></span><span>Pöytäryhmä</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5V6M12 3.5V6"/></svg></span><span>Buscafe</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="6" rx="2"/><path d="M12 9v6M1.5 12H4M20 12h2.5"/></svg></span><span>Turvavyöt</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9a13 13 0 0 1 18 0M6 12.5a8.5 8.5 0 0 1 12 0M9 16a4 4 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></svg></span><span>Wifi</span></li></ul>
+    <p class="n-vahv">Varustus vaihtelee autoittain. Vahvistamme ryhmällenne välttämättömät varusteet tarjouksessa.</p>
+    
+    <button class="nappi nappi--sin" type="button" data-kone data-toive="49–54-paikkainen" data-max="54"><span>Pyydä tarjous tällä koolla</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</div><div class="n-paneeli" role="tabpanel" id="np-iso" aria-labelledby="nt-iso" hidden>
+  <div class="n-lava">
+    <button type="button" class="n-iso" data-i="0" data-iso="kalusto/iso-sivu-koko.webp" data-alt="Iso bussi sivulta" aria-label="Suurenna kuva: Iso bussi sivulta"><img src="kalusto/iso-sivu-675.webp" srcset="kalusto/iso-sivu-400.webp 400w, kalusto/iso-sivu-675.webp 675w" sizes="(min-width: 1000px) 700px, 100vw" width="675" height="450" alt="Iso bussi sivulta" loading="lazy" decoding="async"><span class="n-suurenna" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span></button>
+    <div class="n-pienet"><button type="button" class="n-pieni" aria-pressed="true" data-i="0" data-iso="kalusto/iso-sivu-koko.webp" data-alt="Iso bussi sivulta"><img src="kalusto/iso-sivu-675.webp" srcset="kalusto/iso-sivu-400.webp 400w, kalusto/iso-sivu-675.webp 675w" sizes="(min-width: 1000px) 120px, 25vw" width="675" height="450" alt="Iso bussi sivulta" loading="lazy" decoding="async"></button><button type="button" class="n-pieni" aria-pressed="false" data-i="1" data-iso="kalusto/iso-ulko-koko.webp" data-alt="Iso bussi edestä"><img src="kalusto/iso-ulko-700.webp" srcset="kalusto/iso-ulko-400.webp 400w, kalusto/iso-ulko-700.webp 700w" sizes="(min-width: 1000px) 120px, 25vw" width="700" height="467" alt="Iso bussi edestä" loading="lazy" decoding="async"></button><button type="button" class="n-pieni" aria-pressed="false" data-i="2" data-iso="kalusto/iso-poydat-koko.webp" data-alt="Ison bussin pöytäryhmät"><img src="kalusto/iso-poydat-800.webp" srcset="kalusto/iso-poydat-400.webp 400w, kalusto/iso-poydat-800.webp 800w, kalusto/iso-poydat-1050.webp 1050w" sizes="(min-width: 1000px) 120px, 25vw" width="800" height="533" alt="Ison bussin pöytäryhmät" loading="lazy" decoding="async"></button><button type="button" class="n-pieni" aria-pressed="false" data-i="3" data-iso="kalusto/iso-sininen-koko.webp" data-alt="Ison bussin pöytäryhmä sinisessä valaistuksessa"><img src="kalusto/iso-sininen-800.webp" srcset="kalusto/iso-sininen-400.webp 400w, kalusto/iso-sininen-800.webp 800w, kalusto/iso-sininen-1052.webp 1052w" sizes="(min-width: 1000px) 120px, 25vw" width="800" height="533" alt="Ison bussin pöytäryhmä sinisessä valaistuksessa" loading="lazy" decoding="async"></button></div>
+  </div>
+  <div class="n-tiedot">
+    <p class="n-koko"><strong data-lahteet="60-paikkainen-iso-bussi-02"><span class="nw">57–60</span></strong><span>paikkaa</span></p>
+    <h3 data-lahteet="60-paikkainen-iso-bussi-01 etusivu-25">Iso bussi</h3>
+    <p class="n-var-ots">Varusteet tässä kokoluokassa</p>
+    <ul class="n-varusteet" data-lahteet="60-paikkainen-iso-bussi-03 60-paikkainen-iso-bussi-04 60-paikkainen-iso-bussi-05 60-paikkainen-iso-bussi-06"><li><span class="n-ik n-ik--teksti" aria-hidden="true">WC</span><span>WC</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg></span><span>Ilmastointi</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg></span><span>USB/220V</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="6" rx="2"/><path d="M12 9v6M1.5 12H4M20 12h2.5"/></svg></span><span>Turvavyöt</span></li></ul>
+    <p class="n-vahv">Varustus vaihtelee autoittain. Vahvistamme ryhmällenne välttämättömät varusteet tarjouksessa.</p>
+    <div class="n-hyva"><b>Hyvä tietää</b><p data-lahteet="laatu-ja-ymparisto-18">Bussissa voi olla kerralla jopa 60 matkustajaa, jolloin päästöt per matkustajakilometri jäävät pieniksi.</p></div>
+    <button class="nappi nappi--sin" type="button" data-kone data-toive="Iso bussi" data-max="60"><span>Pyydä tarjous: Iso bussi</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</div><div class="n-paneeli" role="tabpanel" id="np-honka" aria-labelledby="nt-honka" hidden>
+  <div class="n-lava">
+    <button type="button" class="n-iso" data-i="0" data-iso="kalusto/honka-ulko-koko.webp" data-alt="Honka-bussi keltamustalla teippauksella" aria-label="Suurenna kuva: Honka-bussi keltamustalla teippauksella"><img src="kalusto/honka-ulko-600.webp" srcset="kalusto/honka-ulko-400.webp 400w, kalusto/honka-ulko-600.webp 600w" sizes="(min-width: 1000px) 700px, 100vw" width="600" height="400" alt="Honka-bussi keltamustalla teippauksella" loading="lazy" decoding="async"><span class="n-suurenna" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span></button>
+    
+  </div>
+  <div class="n-tiedot">
+    <p class="n-koko"><strong data-lahteet="honka-bussi-02">49</strong><span>paikkaa</span></p>
+    <h3 data-lahteet="honka-bussi-01">Honka-bussi</h3>
+    <p class="n-var-ots">Varusteet tässä kokoluokassa</p>
+    <ul class="n-varusteet" data-lahteet="honka-bussi-04 honka-bussi-05 honka-bussi-06 honka-bussi-03"><li><span class="n-ik n-ik--teksti" aria-hidden="true">WC</span><span>WC</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h18l-2 3H5zM7 11v9M17 11v9"/></svg></span><span>3 pöytäryhmää</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3M4 12h16"/></svg></span><span>Isot tavaratilat</span></li><li><span class="n-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg></span><span>Ilmastointi</span></li></ul>
+    <p class="n-vahv">Varustus vaihtelee autoittain. Vahvistamme ryhmällenne välttämättömät varusteet tarjouksessa.</p>
+    <div class="n-hyva"><b>Hyvä tietää</b><p data-lahteet="honka-bussi-07 honka-bussi-08">FC Honka -teippaus ja musta-keltainen sisustus.</p></div>
+    <button class="nappi nappi--sin" type="button" data-kone data-toive="Honka-bussi" data-max="49"><span>Pyydä tarjous: Honka-bussi</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+  </div>
+</section><section class="osio osio--pohja" id="vertailu" aria-labelledby="vert-ots">
+  <div class="wrap">
+    <div class="otsake"><div><p class="silma">Varusteet</p><h2 id="vert-ots">Kokoluokat rinnakkain</h2><p class="johdanto">Merkki tarkoittaa, että varuste kuuluu kokoluokan varusteluetteloon. Kysy-kohdissa varustus vaihtelee autoittain. Vahvistamme ryhmällenne välttämättömät varusteet tarjouksessa.</p></div></div>
+    <div class="vert-kehys ilm"><table class="vert"><thead><tr><th scope="col">Kokoluokka</th><th scope="col">WC</th><th scope="col">Pöytäryhmä</th><th scope="col">USB/220V</th><th scope="col">Wifi</th><th scope="col">Isot tavaratilat</th><th scope="col">Sopii esimerkiksi</th></tr></thead><tbody><tr data-lahteet="pikkubussi-04 pikkubussi-05 pikkubussi-06 pikkubussi-07 pikkubussi-08"><th scope="row"><b data-lahteet="pikkubussi-01 etusivu-25">Pikkubussi</b><small data-lahteet="pikkubussi-03"><span class="nw">13–16</span> paikkaa</small></th><td class="ei" data-n="WC"><span class="kysy">Kysy</span><span class="sr"> myynnistä</span></td><td class="on" data-n="Pöytäryhmä"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">kuuluu varusteisiin</span></td><td class="ei" data-n="USB/220V"><span class="kysy">Kysy</span><span class="sr"> myynnistä</span></td><td class="ei" data-n="Wifi"><span class="kysy">Kysy</span><span class="sr"> myynnistä</span></td><td class="ei" data-n="Isot tavaratilat"><span class="kysy">Kysy</span><span class="sr"> myynnistä</span></td><td class="sopii">Pienet ryhmät ja edustusajot</td></tr><tr data-lahteet="30-paikkainen-midibussi-04 30-paikkainen-midibussi-05 30-paikkainen-midibussi-06 30-paikkainen-midibussi-07 30-paikkainen-midibussi-08 30-paikkainen-midibussi-09 30-paikkainen-midibussi-10"><th scope="row"><b data-lahteet="30-paikkainen-midibussi-01 30-paikkainen-midibussi-03"><span class="nw">30–34</span>-paikkainen</b></th><td class="on" data-n="WC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">kuuluu varusteisiin</span></td><td class="on" data-n="Pöytäryhmä"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">kuuluu varusteisiin</span></td><td class="on" data-n="USB/220V"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">kuuluu varusteisiin</span></td><td class="ei" data-n="Wifi"><span class="kysy">Kysy</span><span class="sr"> myynnistä</span></td><td class="ei" data-n="Isot tavaratilat"><span class="kysy">Kysy</span><span class="sr"> myynnistä</span></td><td class="sopii">Joukkueet, luokat ja juhlavieraat</td></tr><tr data-lahteet="50-paikkainen-04 50-paikkainen-05 50-paikkainen-06 50-paikkainen-07 50-paikkainen-08 50-paikkainen-09 50-paikkainen-10"><th scope="row"><b data-lahteet="50-paikkainen-01 50-paikkainen-03"><span class="nw">49–54</span>-paikkainen</b></th><td class="on" data-n="WC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">kuuluu varusteisiin</span></td><td class="on" data-n="Pöytäryhmä"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">kuuluu varusteisiin</span></td><td class="on" data-n="USB/220V"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">kuuluu varusteisiin</span></td><td class="on" data-n="Wifi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">kuuluu varusteisiin</span></td><td class="ei" data-n="Isot tavaratilat"><span class="kysy">Kysy</span><span class="sr"> myynnistä</span></td><td class="sopii">Pelimatkat, päiväretket ja yritysryhmät</td></tr><tr data-lahteet="60-paikkainen-iso-bussi-03 60-paikkainen-iso-bussi-04 60-paikkainen-iso-bussi-05 60-paikkainen-iso-bussi-06"><th scope="row"><b data-lahteet="60-paikkainen-iso-bussi-01 etusivu-25">Iso bussi</b><small data-lahteet="60-paikkainen-iso-bussi-02"><span class="nw">57–60</span> paikkaa</small></th><td class="on" data-n="WC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">kuuluu varusteisiin</span></td><td class="ei" data-n="Pöytäryhmä"><span class="kysy">Kysy</span><span class="sr"> myynnistä</span></td><td class="on" data-n="USB/220V"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">kuuluu varusteisiin</span></td><td class="ei" data-n="Wifi"><span class="kysy">Kysy</span><span class="sr"> myynnistä</span></td><td class="ei" data-n="Isot tavaratilat"><span class="kysy">Kysy</span><span class="sr"> myynnistä</span></td><td class="sopii">Iso ryhmä yhdellä bussilla</td></tr><tr data-lahteet="honka-bussi-04 honka-bussi-05 honka-bussi-06 honka-bussi-07 honka-bussi-08 honka-bussi-03"><th scope="row"><b data-lahteet="honka-bussi-01">Honka-bussi</b><small data-lahteet="honka-bussi-02">49 paikkaa</small></th><td class="on" data-n="WC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">kuuluu varusteisiin</span></td><td class="on" data-n="Pöytäryhmä"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">kuuluu varusteisiin</span></td><td class="ei" data-n="USB/220V"><span class="kysy">Kysy</span><span class="sr"> myynnistä</span></td><td class="ei" data-n="Wifi"><span class="kysy">Kysy</span><span class="sr"> myynnistä</span></td><td class="on" data-n="Isot tavaratilat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">kuuluu varusteisiin</span></td><td class="sopii">Joukkueet varusteineen</td></tr><tr><th scope="row"><b data-lahteet="kalusto-13">Kaupunkibussit</b><small>paikkamäärä tarjouksessa</small></th><td class="ei" data-n="WC"><span class="kysy">Kysy</span><span class="sr"> myynnistä</span></td><td class="ei" data-n="Pöytäryhmä"><span class="kysy">Kysy</span><span class="sr"> myynnistä</span></td><td class="ei" data-n="USB/220V"><span class="kysy">Kysy</span><span class="sr"> myynnistä</span></td><td class="ei" data-n="Wifi"><span class="kysy">Kysy</span><span class="sr"> myynnistä</span></td><td class="ei" data-n="Isot tavaratilat"><span class="kysy">Kysy</span><span class="sr"> myynnistä</span></td><td class="sopii" data-lahteet="kalusto-14">Tapahtumakuljetuksiin, shuttlebusseiksi ja liikuntaesteisille.</td></tr></tbody></table></div>
+    <p class="vert-huom ilm" data-lahteet="laatu-ja-ymparisto-05">Lähes kaikissa busseissa on koulukyydeissä vaadittavat alkolukot sekä turvavyöt.</p>
+  </div>
+</section><section class="osio" id="kysymykset" aria-labelledby="kys-ots">
+  <div class="wrap">
+    <div class="otsake"><div><p class="silma">Käytännössä</p><h2 id="kys-ots">Ennen tarjouspyyntöä kysytään usein</h2><p class="johdanto">Kertokaa tarve tarjouspyynnössä, niin myynti valitsee sen mukaan sopivan auton.</p></div></div>
+    <div class="kysymykset"><article class="kys ilm"><figure class="kys-kuva"><img src="kalusto/matkustamo-800.webp" srcset="kalusto/matkustamo-400.webp 400w, kalusto/matkustamo-800.webp 800w, kalusto/matkustamo-1200.webp 1200w, kalusto/matkustamo-1600.webp 1600w" sizes="(min-width: 1000px) 30vw, 100vw" width="800" height="533" alt="Pöytäryhmä ja nahkaverhoillut istuimet turistibussissa" loading="lazy" decoding="async"></figure><div class="kys-teksti"><h3>Millainen bussi on sisältä?</h3><ul class="kys-faktat"><li><b data-lahteet="50-paikkainen-01 50-paikkainen-03"><span class="nw">49–54</span>-paikkainen</b><span data-lahteet="50-paikkainen-04 50-paikkainen-05 50-paikkainen-06 50-paikkainen-07 50-paikkainen-08 50-paikkainen-09 50-paikkainen-10">WC · Ilmastointi · USB/220V · Pöytäryhmä · Buscafe · Turvavyöt · Wifi</span></li></ul><p data-lahteet="pikkubussi-09">Bussien varustetaso vaihtelee, joten varmistakaa omat tarpeenne tilauksen yhteydessä.</p><button class="nappi nappi--reuna" type="button" data-kone data-toiveet="Pöytäryhmä"><span>Toivo pöytäryhmää</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></article><article class="kys ilm"><figure class="kys-kuva"><img src="kalusto/honka-ulko-600.webp" srcset="kalusto/honka-ulko-400.webp 400w, kalusto/honka-ulko-600.webp 600w" sizes="(min-width: 1000px) 30vw, 100vw" width="600" height="400" alt="FC Hongan mustakeltainen Honka-bussi" loading="lazy" decoding="async"></figure><div class="kys-teksti"><h3>Mihin varustekassit mahtuvat?</h3><ul class="kys-faktat"><li><b data-lahteet="honka-bussi-01">Honka-bussi</b><span data-lahteet="honka-bussi-06 honka-bussi-05 honka-bussi-04">Isot tavaratilat · 3 pöytäryhmää · WC</span></li></ul><p>Kertokaa tarjouspyynnössä, jos mukana on paljon varusteita, niin myynti valitsee auton tavaratilan mukaan.</p><button class="nappi nappi--reuna" type="button" data-kone data-toiveet="Paljon tavaratilaa"><span>Lisää: paljon tavaratilaa</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></article><article class="kys ilm" id="esteettomyys"><figure class="kys-kuva"><div class="kys-kuvake"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="7" r="4"/><path d="M21 13v14h12l5 11M21 20h10"/><path d="M15 22a11 11 0 1 0 15 13"/></svg></div></figure><div class="kys-teksti"><h3>Tarvitsetteko esteettömän bussin?</h3><ul class="kys-faktat"><li><b data-lahteet="kalusto-13">Kaupunkibussit</b><span data-lahteet="kalusto-14">Soveltuvat moneen tilausajoon, esimerkiksi liikuntaesteisille.</span></li></ul><p>Myynti varmistaa ennen tarjousta sopivan auton, pyörätuolipaikat ja kyytiin nousun.</p><button class="nappi nappi--reuna" type="button" data-kone data-esteeton><span>Lisää esteettömyystarve</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></article></div>
+  </div>
+</section><section class="osio tumma kaupunki" aria-labelledby="kaupunki-ots">
+  <div class="wrap kaksi">
+    <div class="ilm">
+      <p class="silma">Tapahtumat ja shuttlet</p>
+      <h2 id="kaupunki-ots" data-lahteet="kalusto-13">Kaupunkibussit tilausajoon</h2>
+      <p class="johdanto" data-lahteet="kalusto-14">Kaupunkibussit soveltuvat moneen tilausajoon, esimerkiksi tapahtumakuljetuksiin, shuttlebusseiksi ja liikuntaesteisille.</p>
+      <ul class="kaupunki-lista"><li class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-lahteet="kalusto-14">Tapahtumakuljetukset</span></li><li class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-lahteet="kalusto-14">Shuttlebussit</span></li><li class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-lahteet="kalusto-14 kalusto-04">Liikuntaesteisten kuljetukset</span></li></ul>
+      <div class="napit"><button class="nappi nappi--kelta" type="button" data-kone data-toive="Kaupunkibussit"><span>Pyydä tarjous: Kaupunkibussit</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <figure class="video ilm">
+      <video id="kaupunki-video" muted loop playsinline preload="none" poster="kalusto/kaupunkibussit.webp" width="720" height="408" aria-label="Keltaisia kaupunkibusseja ajossa">
+        <source src="kalusto/kaupunkibussit.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="video-nappi" id="video-nappi"><span class="vn-toista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn-tauko"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></span><span class="vn-teksti">Toista video</span></button>
+    </figure>
+  </div>
+</section><section class="osio uusin uusin--vaalea" id="uusin-bussi" aria-labelledby="uusin-ots">
+  <div class="wrap uusin-runko">
+    <figure class="uusin-kuvat ilm">
+      <div class="uusin-iso"><img class="matala" src="kuvat/bt-auto28-767.webp" srcset="kuvat/bt-auto28-640.webp 640w, kuvat/bt-auto28-767.webp 767w" sizes="(min-width: 1000px) 640px, 100vw" width="767" height="411" alt="Uusi keltainen Volvo-tilausajobussi sivulta talvella" style="object-position:50% 60%" loading="lazy" decoding="async"><span class="uusin-merkki">Uutta kalustossa</span></div>
+      <div class="uusin-pieni"><img src="kuvat/bt-auto28-poyta-1280.webp" srcset="kuvat/bt-auto28-poyta-640.webp 640w, kuvat/bt-auto28-poyta-1280.webp 1280w, kuvat/bt-auto28-poyta-1638.webp 1638w" sizes="(min-width: 1000px) 300px, 50vw" width="1280" height="960" alt="Uuden bussin pöytäryhmä, nahkaistuimet ja punaiset verhot" style="object-position:45% 50%" loading="lazy" decoding="async"></div>
+      <figcaption class="uusin-tekija" data-lahteet="ulk-bt-etusivu-09">Kuvat: Volvo Finland/JK</figcaption>
+    </figure>
+    <div class="ilm"><p class="silma">Ajankohtaista</p><h2 id="uusin-ots" data-lahteet="ulk-bt-etusivu-05">Kalusto uusiutuu kotimaisella bussilla</h2><p class="johdanto" data-lahteet="ulk-bt-etusivu-06">Saimme kalustoomme korkealuokkaisen Volvon 50-paikkaisen tilausajobussin.</p><p data-lahteet="ulk-bt-etusivu-07">Linja-auto on valmistettu Suomessa, Carruksen koritehtaalla Liedossa, joka on pohjoismaiden ainoa isojen bussien valmistaja.</p><p data-lahteet="ulk-bt-etusivu-08">Bussi täyttää tiukimmat eurooppalaiset päästö- ja turvallisuusvaatimukset.</p>
+      <p class="lahde">Lähde: <a href="https://bustravel.fi/" rel="noopener" target="_blank">Åbergin Linjan etusivun uutinen</a>, luettu 14.11.2026.</p></div>
+  </div>
+</section><section class="osio osio--pohja" aria-labelledby="hyva-ots">
+  <div class="wrap">
+    <div class="otsake"><div><p class="silma">Hyvä tietää</p><h2 id="hyva-ots">Hyvä tietää ennen matkaa</h2></div></div>
+    <div class="hyva ilm"><figure class="h-ruutu h-kuva h-a"><button type="button" data-katsele="hyva" data-iso="kuvat/k09-1280.webp" data-alt="Åbergin Linjan turistibussi ja pikkubussi pellon laidalla" aria-label="Suurenna kuva: Åbergin Linjan turistibussi ja pikkubussi pellon laidalla"><img src="kuvat/k09-1280.webp" srcset="kuvat/k09-640.webp 640w, kuvat/k09-1280.webp 1280w, kuvat/k09-1883.webp 1883w" sizes="(min-width: 1000px) 50vw, 100vw" width="1280" height="720" alt="Åbergin Linjan turistibussi ja pikkubussi pellon laidalla" style="object-position:60% 60%" loading="lazy" decoding="async"></button></figure><div class="h-ruutu h-fakta h-b h--kelta"><strong data-lahteet="laatu-ja-ymparisto-13"><span class="nw">80–90 %</span></strong><p data-lahteet="laatu-ja-ymparisto-13 laatu-ja-ymparisto-12">tilausajoista ajetaan Euro6-luokan dieselajoneuvoilla. Luku on yrityksen ilmoitus päivittäisestä liikenteestä vuonna 2026.</p></div><figure class="h-ruutu h-kuva h-c"><button type="button" data-katsele="hyva" data-iso="kalusto/istuin-koko.webp" data-alt="Turistibussin istuin läheltä" aria-label="Suurenna kuva: Turistibussin istuin läheltä"><img src="kalusto/istuin-700.webp" srcset="kalusto/istuin-400.webp 400w, kalusto/istuin-700.webp 700w" sizes="(min-width: 1000px) 25vw, 50vw" width="700" height="1200" alt="Turistibussin istuin läheltä" loading="lazy" decoding="async"></button></figure><div class="h-ruutu h-fakta h-d"><strong data-lahteet="safetravels-06"><span class="nw">3–5</span> min</strong><p data-lahteet="safetravels-06">välein sisäilma vaihtuu kokonaisuudessaan ulkoa otettavan raittiin ilman avulla.</p></div><div class="h-ruutu h-fakta h-e h--tumma"><strong data-lahteet="safetravels-01">Hispacold Eco3</strong><p data-lahteet="safetravels-01 safetravels-04 safetravels-03">Ilmanpuhdistin useissa turistibusseissa. Neutralisoi mikro-organismeja, bakteereja ja allergeeneja. Testattu Espanjan puolustusvoimien tutkimuslaitoksen INTA:n vaativissa testeissä.</p></div><figure class="h-ruutu h-kuva h-f"><button type="button" data-katsele="hyva" data-iso="kalusto/ohjaamo-koko.webp" data-alt="Kuljettajan paikka ja mittaristo" aria-label="Suurenna kuva: Kuljettajan paikka ja mittaristo"><img src="kalusto/ohjaamo-800.webp" srcset="kalusto/ohjaamo-400.webp 400w, kalusto/ohjaamo-800.webp 800w, kalusto/ohjaamo-1200.webp 1200w" sizes="(min-width: 1000px) 25vw, 50vw" width="800" height="467" alt="Kuljettajan paikka ja mittaristo" loading="lazy" decoding="async"></button></figure><div class="h-ruutu h-fakta h-g h--sana"><strong data-lahteet="laatu-ja-ymparisto-05">Alkolukot ja turvavyöt</strong><p data-lahteet="laatu-ja-ymparisto-05">Lähes kaikissa busseissa, kuten koulukyydeissä vaaditaan.</p></div><figure class="h-ruutu h-kuva h-h"><button type="button" data-katsele="hyva" data-iso="kuvat/ig08-1920.webp" data-alt="Viisi Åbergin Linjan keltaista turistibussia rivissä Vierumäellä" aria-label="Suurenna kuva: Viisi Åbergin Linjan keltaista turistibussia rivissä Vierumäellä"><img src="kuvat/ig08-1280.webp" srcset="kuvat/ig08-640.webp 640w, kuvat/ig08-1280.webp 1280w, kuvat/ig08-1920.webp 1920w" sizes="(min-width: 1000px) 50vw, 100vw" width="1280" height="960" alt="Viisi Åbergin Linjan keltaista turistibussia rivissä Vierumäellä" style="object-position:60% 55%" loading="lazy" decoding="async"></button><figcaption class="h-vuosi"><strong data-lahteet="laatu-ja-ymparisto-03 laatu-ja-ymparisto-10">Uusi kalusto</strong><span data-lahteet="laatu-ja-ymparisto-10">Uutta tekniikkaa, joka pienentää haitallisia hiilidioksidipäästöjä.</span></figcaption></figure><div class="h-ruutu h-fakta h-i"><strong data-lahteet="laatu-ja-ymparisto-16">2021</strong><p data-lahteet="laatu-ja-ymparisto-16">Sustainable Travel Finland -merkki ensimmäisenä bussiyhtiönä.</p></div><figure class="h-ruutu h-kuva h-j"><button type="button" data-katsele="hyva" data-iso="kalusto/poyta-pysty-koko.webp" data-alt="Pöytäryhmä ison bussin sisällä" aria-label="Suurenna kuva: Pöytäryhmä ison bussin sisällä"><img src="kalusto/poyta-pysty-700.webp" srcset="kalusto/poyta-pysty-400.webp 400w, kalusto/poyta-pysty-700.webp 700w" sizes="(min-width: 1000px) 25vw, 50vw" width="700" height="1200" alt="Pöytäryhmä ison bussin sisällä" loading="lazy" decoding="async"></button></figure></div>
+  </div>
+</section><section class="cta" aria-label="Tarjouspyyntö">
+  <div class="wrap">
+    <div><h2>Kertokaa matka, me teemme tarjouksen</h2><p data-lahteet="yhteystiedot-13">Toimisto palvelee arkisin <span class="nw">8–16</span> puhelimitse ja sähköpostitse.</p></div>
+    <div class="napit"><a class="nappi nappi--sin" href="tarjous.html" data-kone><span>Pyydä tarjous</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="nappi nappi--reuna" href="tel:+35898842589"><span>Soita <span class="nw">09-884 2589</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a></div>
+  </div>
+</section><dialog class="katselin" id="katselin" aria-label="Kuvat">
+  <figure><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><figcaption><span class="k-teksti"></span><span class="k-laskuri"></span></figcaption></figure>
+  <button type="button" class="k-sulje" aria-label="Sulje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button type="button" class="k-edel" aria-label="Edellinen kuva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="k-seur" aria-label="Seuraava kuva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</dialog>
+<nav class="seuraava" aria-label="Seuraavaksi"><div class="wrap"><a class="seur-ensin" href="referenssit.html"><span class="seur-silma">Seuraavaksi</span><span class="seur-nimi">Referenssit<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="seur-kuvaus">EM-kisat, Westend Indians, FC Honka ja muut</span></a><a class="seur-toinen" href="tarjous.html" data-kone><span class="seur-silma">Tai</span><span class="seur-nimi">Pyydä tarjous<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="seur-kuvaus">Hintataso valituille reiteille, hinta tarjouksessa</span></a></div></nav>
+</main>
+<footer class="ala">
+  <div class="wrap">
+    <div class="ala-ruudukko">
+      <div>
+        <a class="merkki" href="index.html"><img src="merkit/logo.webp" width="234" height="24" alt="Åbergin Linja"></a>
+        <p style="margin-top:6px;color:var(--kelta);font-weight:700;font-size:14.5px">Hymyilevä Bussiyhtiö</p>
+        <p style="margin-top:16px;max-width:34ch" data-lahteet="yhteystiedot-02">Finnoonkartanonkatu 19, 02270 Espoo</p>
+        <p style="margin-top:8px"><a href="https://www.instagram.com/aberginlinja/" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/aberginlinja/" rel="noopener">Facebook</a></p>
+        <ul class="ala-linkit"><li><a href="yhteystiedot.html">Yhteystiedot</a></li><li><a href="linjaliikenne.html">Linjaliikenne</a></li><li><a href="tyopaikat.html">Työpaikat</a></li></ul>
+      </div>
+      <div>
+        <h2>Yhteystiedot</h2>
+        <ul>
+          <li><a class="iso" href="tel:+35898842589" data-lahteet="tarjouspyynto-05"><span class="nw">09-884 2589</span></a></li>
+          <li><a href="mailto:myynti@aberginlinja.fi" data-lahteet="tarjouspyynto-05">myynti@aberginlinja.fi</a></li>
+          <li data-lahteet="yhteystiedot-13">Toimisto avoinna arkisin <span class="nw">8–16</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Tilausajot</h2>
+        <ul>
+          <li data-lahteet="yhteystiedot-09 yhteystiedot-10 yhteystiedot-12">Tilausajomyynti: Petri Nissinen, <span class="nw"><a href="tel:+358405394976">040-539 4976</a></span></li>
+          <li data-lahteet="yhteystiedot-14">Tilausajopäivystys <span class="nw"><a href="tel:+358400505713">0400-505 713</a></span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Palvelut</h2>
+        <ul><li><a href="tapahtumat.html">Tapahtumat ja yritykset</a></li><li><a href="lentokenttakuljetukset.html">Lentokenttäkuljetukset</a></li><li><a href="urheiluseurat.html">Urheiluseurat</a></li><li><a href="retket.html">Retket, koulut ja juhlat</a></li><li><a href="haakuljetukset.html">Hääkuljetukset</a></li><li><a href="kalusto.html">Kalusto</a></li><li><a href="tarjous.html">Tarjouspyyntö</a></li></ul>
+      </div>
+    </div>
+    <div class="ala-pohja">
+      <span><span data-lahteet="yhteystiedot-19 yhteystiedot-21">Bus Travel Åbergin Linja Oy, Y-tunnus <span class="nw">1098704-8</span></span> · <span data-lahteet="yhteystiedot-16 yhteystiedot-18">Åbergin Linja Oy, Y-tunnus <span class="nw">0101233-7</span></span></span>
+      <span><a href="tietosuoja.html">Tietosuoja</a> · <a href="https://bustravel.fi/wp-content/uploads/2019/08/kameravalvontaseloste.pdf" rel="noopener">Kameravalvonnan rekisteriseloste</a> · <a href="https://bustravel.fi/wp-content/uploads/2019/08/laatulupaus.pdf" rel="noopener">Joukkoliikenteen laatulupaus</a> · Konseptidemo: Sinoetic. Tekstit ja kuvat yrityksen omilta sivuilta ja somesta, yksi kuva Wikimedia Commonsista (CC BY 4.0). Lomakkeet eivät lähetä mitään.</span>
+    </div>
+  </div>
+</footer>
+<div class="alapalkki"><a class="nappi nappi--reuna" href="tel:+35898842589"><span>Soita</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a><a class="nappi nappi--kelta" href="tarjous.html" data-kone><span>Pyydä tarjous</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="kone" id="kone" hidden role="dialog" aria-modal="true" aria-labelledby="kone-ots">
+  <div class="kone-tausta" data-sulje></div>
+  <div class="kone-paneeli">
+    <div class="kone-paa">
+      <p class="kone-ots" id="kone-ots">Tarjouspyyntö</p>
+      <button class="kone-sulje" type="button" data-sulje aria-label="Sulje tarjouspyyntö"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <ol class="kone-askeleet" aria-label="Vaiheet"><li class="on" aria-current="step">Matka</li><li>Yhteystiedot</li></ol>
+    </div>
+    <form class="kone-lomake" id="kone-lomake" action="tarjous.html" novalidate>
+      <div class="kone-runko">
+        <section data-askel="1">
+          <h2>Mistä minne ja milloin?</h2>
+          <div class="omin" id="kone-omin">
+            <label for="omin-teksti"><b>Kertokaa matka omin sanoin</b><small>Kirjoittakaa tai sanelkaa. Lomake täyttyy tekstistä, ja kenttiä voi korjata alla.</small></label>
+            <div class="omin-rivi"><textarea id="omin-teksti" rows="2" placeholder="Esim. 34 hengen joukkue Espoosta Tampereelle lauantaina, perillä klo 14, paluu illalla"></textarea>
+              <button type="button" class="omin-mikki" id="omin-mikki" hidden aria-pressed="false" aria-label="Sanele matka" title="Sanelu käyttää selaimen puheentunnistusta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
+            <ul class="omin-lista" id="omin-lista" aria-live="polite" hidden></ul>
+            <div id="omin-tulos"></div>
+          </div>
+          <div class="kentat">
+            <div class="kaytto koko" data-kaytto role="group" aria-labelledby="kaytto-ots"><span id="kaytto-ots">Mihin bussia tarvitaan? <small>(vapaaehtoinen)</small></span><div class="kaytto-napit"><button type="button" data-kaytto-arvo="urheilu:peli">Joukkueen matka</button><button type="button" data-kaytto-arvo="tapahtuma:kuljetus">Tapahtuma</button><button type="button" data-kaytto-arvo="tapahtuma:lento">Lentokenttä</button><button type="button" data-kaytto-arvo="haat">Häät</button></div></div>
+            <fieldset class="konteksti koko" data-konteksti="urheilu" hidden><legend>Joukkueen matka</legend><button type="button" class="kontti-pois" data-pois-konteksti>Ei koske tätä pyyntöä</button><div class="kontti-sisus"><div class="valinnat"><label><input type="radio" name="u_laji" value="peli" checked>Yksi pelimatka</label><label><input type="radio" name="u_laji" value="kausi">Kauden kuljetukset</label></div><label class="kentta koko valinta-ruutu pieni-ruutu" data-u-kausi hidden><input type="checkbox" name="u_avoin" value="1"><span>Otteluohjelma tarkentuu myöhemmin</span></label><div class="kontti-kentat kaksi-kenttaa" data-u-avoin hidden><label class="kentta"><span>Matkoja kaudella <small>(arvio)</small></span><input name="u_maara" type="number" min="1" max="200" inputmode="numeric" placeholder="Esim. 10"></label><label class="kentta"><span>Kausi ja alue <small>(vapaaehtoinen)</small></span><input name="u_kausi" autocomplete="off" placeholder="Esim. syyskuu–huhtikuu, Etelä-Suomi"></label></div></div></fieldset><fieldset class="konteksti koko" data-konteksti="tapahtuma" hidden><legend>Tapahtuma, yritys tai lentokenttä</legend><button type="button" class="kontti-pois" data-pois-konteksti>Ei koske tätä pyyntöä</button><div class="kontti-sisus"><div class="valinnat"><label><input type="radio" name="t_laji" value="kuljetus" checked>Kuljetus tapahtumaan</label><label><input type="radio" name="t_laji" value="shuttle">Shuttle-ajo</label><label><input type="radio" name="t_laji" value="lento">Lentokenttäkuljetus</label></div><div class="kontti-kentat" data-laji="shuttle" hidden><label class="kentta koko"><span>Ajoaika ja vuoroväli <small>(vapaaehtoinen)</small></span><input name="t_shuttle" autocomplete="off" placeholder="Esim. klo 9–17, vuoro puolen tunnin välein"></label></div><div class="kontti-kentat kaksi-kenttaa" data-laji="lento" hidden><label class="kentta"><span>Lennon numero <small>(vapaaehtoinen)</small></span><input name="t_lento" autocomplete="off" placeholder="Esim. AY1234"></label><label class="kentta"><span>Lento saapuu klo <small>(jos haette)</small></span><input name="t_saapuu" type="time"></label></div></div></fieldset><fieldset class="konteksti koko" data-konteksti="haat" hidden><legend>Hääkuljetus</legend><button type="button" class="kontti-pois" data-pois-konteksti>Ei koske tätä pyyntöä</button><div class="kontti-sisus"><label class="kentta koko valinta-ruutu pieni-ruutu"><input type="checkbox" name="h_useita" value="1"><span>Juhlien jälkeen useampi paluulähtö</span></label><div class="kontti-kentat" data-h-useita hidden><label class="kentta koko"><span>Paluulähtöjen ajat</span><input name="h_ajat" autocomplete="off" placeholder="Esim. klo 23 ja klo 1"></label></div></div></fieldset>
+            <label class="kentta koko">Lähtöpaikka<input name="mista" list="ab-paikat" required autocomplete="off" placeholder="Esim. Espoon keskus"></label>
+            <label class="kentta koko"><span>Kohde<small data-jos-tiedossa hidden> (jos tiedossa)</small></span><input name="minne" list="ab-paikat" required autocomplete="off" placeholder="Esim. Helsinki-Vantaan lentoasema"></label>
+            <div class="pikat koko"><span>Pikavalinta lähtöpaikaksi:</span><button type="button" data-arvo="Helsinki-Vantaan lentoasema">Lentoasema</button><button type="button" data-arvo="Helsingin päärautatieasema">Rautatieasema</button><button type="button" data-arvo="Länsiterminaali T2, Helsinki">Länsiterminaali</button><button type="button" data-arvo="Messukeskus, Helsinki">Messukeskus</button><button type="button" data-arvo="Espoon keskus">Espoon keskus</button><button type="button" data-arvo="Tampere" data-pk="urheilu" hidden>Tampere</button><button type="button" data-arvo="Turku" data-pk="urheilu" hidden>Turku</button><button type="button" data-arvo="Lahti" data-pk="urheilu" hidden>Lahti</button><button type="button" data-arvo="Vierumäki, Heinola" data-pk="urheilu" hidden>Vierumäki</button><button type="button" data-arvo="Jyväskylä" data-pk="urheilu" hidden>Jyväskylä</button></div>
+            <div class="kentta koko ryhma"><span>Matkustajia<small data-jos-tiedossa hidden> (arvio riittää)</small></span><div class="ryhma-rivi"><div class="laskuri"><button type="button" data-askel="-1" aria-label="Matkustajia: yksi vähemmän">−</button><input name="montako" type="number" min="1" max="999" inputmode="numeric" required placeholder="hlö" aria-label="Matkustajia" aria-describedby="montako-virhe"><button type="button" data-askel="1" aria-label="Matkustajia: yksi enemmän">+</button></div><div class="kone-auto" id="kone-auto" aria-live="polite"></div></div><small class="kentta-virhe" id="montako-virhe" hidden></small></div>
+            <div class="kone-tulos koko" id="kone-tulos" hidden></div>
+            <label class="kentta koko valinta-ruutu"><input type="checkbox" name="esteeton" value="1" aria-controls="esteeton-lisa"><span>Ryhmässä on pyörätuolin käyttäjä tai muu esteettömyystarve</span></label>
+            <label class="kentta koko" id="esteeton-lisa" data-esteeton hidden><span>Mitä ryhmä tarvitsee? <small>(vapaaehtoinen)</small></span><input name="esteetonLisa" autocomplete="off" placeholder="Esim. kaksi pyörätuolipaikkaa, kyytiin nousu ilman portaita"></label>
+            <div class="kentta koko"><span id="k-muoto">Matka</span><div class="vaihto" role="radiogroup" aria-labelledby="k-muoto"><label><input type="radio" name="muoto" value="kuljetus" checked>Yksi suunta</label><label><input type="radio" name="muoto" value="menopaluu">Meno ja paluu</label><label><input type="radio" name="muoto" value="paiva">Päiväretki</label><label><input type="radio" name="muoto" value="monipaiva">Monta päivää</label></div></div>
+            <label class="kentta"><span><span id="paiva-ots">Lähtöpäivä</span><small data-jos-tiedossa hidden> (jos tiedossa)</small></span><input name="paiva" type="date" required aria-describedby="paiva-virhe"><small class="kentta-virhe" id="paiva-virhe" hidden></small></label>
+            <label class="kentta" data-nakyy="menopaluu monipaiva">Paluupäivä<input name="paluupaiva" type="date" aria-describedby="paluupaiva-virhe"><small class="kentta-virhe" id="paluupaiva-virhe" hidden></small></label>
+            <label class="kentta" data-nakyy="paiva">Kesto tunteina<input name="kesto" type="number" min="1" max="24" inputmode="numeric" required></label>
+            <div class="kentta koko" data-aikataulu><span id="k-aikatapa">Aikataulu</span><div class="vaihto" role="radiogroup" aria-labelledby="k-aikatapa"><label><input type="radio" name="aikatapa" value="lahto" checked>Lähtöaika</label><label><input type="radio" name="aikatapa" value="perilla">Perillä viimeistään</label></div><small class="aikataulu-ohje">Kertokaa, milloin ryhmän pitää olla perillä. Suunnittelemme lähtöajan sen perusteella.</small></div>
+            <div class="kentta aika-kentta" data-aikataulu><label class="kentta"><span id="aika-ots">Lähtöaika</span><input name="aika" type="time" required aria-describedby="aika-virhe"></label><label class="valinta-ruutu pieni-ruutu"><input type="checkbox" name="aikaAvoin" value="1"><span>Ei vielä tiedossa</span></label><small class="kentta-virhe" id="aika-virhe" hidden></small></div>
+            <div class="kentta aika-kentta" data-nakyy="menopaluu paiva monipaiva" data-aikataulu data-paluu><label class="kentta"><span>Paluulähtö</span><input name="paluuaika" type="time" required aria-describedby="paluuaika-virhe"></label><label class="valinta-ruutu pieni-ruutu"><input type="checkbox" name="paluuAvoin" value="1"><span>Ei vielä tiedossa</span></label><small class="kentta-virhe" id="paluuaika-virhe" hidden></small></div>
+            <p class="kone-kiire koko" id="kone-kiire" hidden data-lahteet="yhteystiedot-14">Kiireellisissä tapauksissa tilausajopäivystys <span class="nw"><a href="tel:+358400505713">0400-505 713</a></span>.</p>
+            <fieldset class="kentta koko kausi" data-kausi hidden><legend>Kauden muut matkat</legend><p class="kausi-ohje">Ensimmäinen matka on yllä. Lisätkää muut tiedossa olevat pelimatkat.</p><div class="kausi-rivit" id="kausi-rivit"></div><button type="button" class="lisaa-nappi" data-lisaa-matka><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Lisää matka</span></button></fieldset>
+            <button type="button" class="lisat-nappi koko" id="lisat-nappi" aria-expanded="false" aria-controls="kone-lisat"><span><b>Lisää tietoja <small>(vapaaehtoinen)</small></b><small>Noutopaikat ja toiveet bussille</small></span><svg class="alas" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="kentat koko lisat-sisus" id="kone-lisat" hidden>
+              <div class="noudot koko" id="noudot"></div>
+              <button type="button" class="lisaa-nappi koko" data-lisaa-nouto><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Lisää noutopaikka</span></button>
+              <fieldset class="kentta koko toiveet"><legend>Toiveet bussille <small>(vapaaehtoinen)</small></legend><div class="valinnat"><label><input type="checkbox" name="toive" value="Pöytäryhmä">Pöytäryhmä</label><label><input type="checkbox" name="toive" value="Paljon tavaratilaa">Paljon tavaratilaa</label><label><input type="checkbox" name="toive" value="WC">WC</label></div><small>Myynti varmistaa varusteet tarjoukseen.</small></fieldset>
+            </div>
+          </div>
+          <div class="hinta-arvio kesken" id="hinta-arvio" aria-live="polite"></div>
+          <p class="kone-soitto">Mieluummin puhelimessa? <button type="button" data-soitto>Pyytäkää soittoa</button> tai soittakaa <a href="tel:+35898842589" data-lahteet="tarjouspyynto-05"><span class="nw">09-884 2589</span></a>.</p>
+        </section>
+        <section data-askel="2" hidden>
+          <h2>Minne tarjous lähetetään?</h2>
+          <div class="kone-yhteenveto" id="kone-yhteenveto"></div>
+          <div class="kentat">
+            <label class="kentta koko">Nimi<input name="nimi" required autocomplete="name"></label>
+            <label class="kentta">Sähköposti<input name="sposti" type="email" autocomplete="email"></label>
+            <label class="kentta">Puhelin<input name="puhelin" type="tel" autocomplete="tel" aria-describedby="puhelin-virhe"><small class="kentta-virhe" id="puhelin-virhe" hidden></small></label>
+            <small class="koko" id="yhteys-ohje" style="margin-top:-6px;color:var(--harmaa);font-size:13.5px">Sähköposti tai puhelin riittää.</small>
+            <label class="kentta koko"><span>Lisätiedot <small>(vapaaehtoinen)</small></span><textarea name="lisat" rows="3" placeholder="Esim. välipysähdykset, isot matkatavarat tai muut kuljetukset, kuten iltatilaisuus"></textarea></label>
+          </div>
+          <p class="suostumus">Laskutustiedot kysytään vasta, kun hyväksytte tarjouksen.</p>
+          <p class="suostumus">Käytämme tietoja vain tarjouksen tekemiseen ja matkan hoitamiseen. <a href="tietosuoja.html">Tietosuoja</a></p>
+        </section>
+        <section data-askel="soitto" hidden>
+          <h2>Soitamme teille</h2>
+          <div class="kentat">
+            <label class="kentta koko">Nimi<input name="s_nimi" autocomplete="name"></label>
+            <label class="kentta koko">Puhelin<input name="s_puhelin" type="tel" autocomplete="tel" required aria-describedby="s_puhelin-virhe"><small class="kentta-virhe" id="s_puhelin-virhe" hidden></small></label>
+            <div class="kentta koko"><span>Milloin sopii?</span><div class="valinnat"><label><input type="radio" name="soittoaika" value="Heti kun ehditte" checked>Heti kun ehditte</label><label><input type="radio" name="soittoaika" value="Aamupäivällä">Aamupäivällä</label><label><input type="radio" name="soittoaika" value="Iltapäivällä">Iltapäivällä</label></div></div>
+          </div>
+          <p class="suostumus" data-lahteet="yhteystiedot-13">Toimisto avoinna arkisin <span class="nw">8–16</span>. Käytämme tietoja vain tarjouksen tekemiseen ja matkan hoitamiseen. <a href="tietosuoja.html">Tietosuoja</a></p>
+        </section>
+        <section data-askel="sopimus" hidden>
+          <h2>Kertokaa kuljetustarpeesta</h2>
+          <p class="kone-johdanto">Reitit ja ajankohdat voi sopia myöhemmin myynnin kanssa.</p>
+          <div class="kentat">
+            <label class="kentta koko">Organisaatio<input name="o_org" required autocomplete="organization" placeholder="Yritys, kunta tai yhdistys"></label>
+            <label class="kentta koko">Yhteyshenkilö<input name="o_nimi" required autocomplete="name"></label>
+            <label class="kentta">Sähköposti<input name="o_sposti" type="email" autocomplete="email"></label>
+            <label class="kentta">Puhelin<input name="o_puhelin" type="tel" autocomplete="tel" aria-describedby="o_puhelin-virhe"><small class="kentta-virhe" id="o_puhelin-virhe" hidden></small></label>
+            <small class="koko" id="o-yhteys-ohje" style="margin-top:-6px;color:var(--harmaa);font-size:13.5px">Sähköposti tai puhelin riittää.</small>
+            <label class="kentta koko">Mihin kuljetuksia tarvitaan?<textarea name="o_tarve" rows="2" required placeholder="Esim. tapahtumien shuttle-ajot, kokousvieraiden kuljetukset tai koululaisten retket"></textarea></label>
+            <div class="kentta koko"><span id="o-toisto">Kuinka usein? <small>(arvio)</small></span><div class="valinnat" role="radiogroup" aria-labelledby="o-toisto"><label><input type="radio" name="o_toisto" value="viikoittain">Viikoittain</label><label><input type="radio" name="o_toisto" value="kuukausittain">Kuukausittain</label><label><input type="radio" name="o_toisto" value="vuosittain">Muutaman kerran vuodessa</label><label><input type="radio" name="o_toisto" value="avoin" checked>Ei vielä tiedossa</label></div></div>
+            <label class="kentta koko"><span>Reitit ja ajankohdat <small>(vapaaehtoinen)</small></span><textarea name="o_lisat" rows="2" placeholder="Esim. Espoo–Helsinki arkiaamuisin"></textarea></label>
+          </div>
+          <p class="kone-soitto">Yksi kuljetus? <button type="button" data-yksittainen>Tehkää tavallinen tarjouspyyntö</button></p>
+          <p class="suostumus">Käytämme tietoja vain tarjouksen tekemiseen ja matkan hoitamiseen. <a href="tietosuoja.html">Tietosuoja</a></p>
+        </section>
+      </div>
+      <div class="kone-ala">
+        <p class="yhteensa" id="kone-yht"><span>Hinta</span><b>–</b></p>
+        <button class="nappi nappi--reuna" type="button" id="kone-taakse" hidden><span>Takaisin</span></button>
+        <button class="nappi nappi--kelta" type="submit" id="kone-eteen"><span>Jatka</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </form>
+    <div class="kone-valmis" id="kone-valmis" hidden tabindex="-1"></div>
+  </div>
+</div>
+<datalist id="ab-paikat"><option value="Helsinki-Vantaan lentoasema"></option><option value="Helsingin päärautatieasema"></option><option value="Länsiterminaali T2, Helsinki"></option><option value="Katajanokan terminaali, Helsinki"></option><option value="Messukeskus, Helsinki"></option><option value="Olympiastadion, Helsinki"></option><option value="Kauppatori, Helsinki"></option><option value="Linnanmäki, Helsinki"></option><option value="Espoon keskus"></option><option value="Tapiola, Espoo"></option><option value="Leppävaara, Espoo"></option><option value="Otaniemi, Espoo"></option><option value="Tikkurila, Vantaa"></option><option value="Helsinki, keskusta"></option><option value="Porvoo"></option><option value="Lahti"></option><option value="Vierumäki, Heinola"></option><option value="Hämeenlinna"></option><option value="Tampere"></option><option value="Turku"></option><option value="Jyväskylä"></option><option value="Seinäjoki"></option><option value="Oulu"></option><option value="Kuopio"></option><option value="Pori"></option><option value="Kotka"></option><option value="Lappeenranta"></option><option value="Lohja"></option><option value="Hanko"></option><option value="Tammisaari, Raasepori"></option><option value="Fiskars, Raasepori"></option><option value="Mänttä"></option></datalist>
+<script>
+(function(){
+var d=document, h=d.documentElement, vahennetty=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!vahennetty) h.classList.add('liike');
+// esittelyn puhelimessa demopalkki piiloon myös en/sv-sivuilla, jotka eivät lataa kone.js:ää (auditti T-23)
+try{if(window.self!==window.top&&window.parent.document.body.classList.contains('esittely-sivu')) h.classList.add('kehyksessa');}catch(e){}
+var vc=d.querySelector('.vc-ruutu'); if(vc&&!vahennetty){var vt=0; var vz=function(){vt=0; vc.style.setProperty('--v',Math.min(1,Math.max(0,window.scrollY/Math.max(260,window.innerHeight*.6))).toFixed(3));}; window.addEventListener('scroll',function(){if(!vt) vt=requestAnimationFrame(vz);},{passive:true}); vz();}
+var top=d.querySelector('.top'), nappi=d.querySelector('.valikko-nappi'), palkki=d.querySelector('.alapalkki');
+function vieritys(){var y=window.scrollY; if(top) top.classList.toggle('kiinni', y>40); if(palkki) palkki.classList.toggle('nakyy', y>420);}
+window.addEventListener('scroll', vieritys, {passive:true}); vieritys();
+if(palkki) d.body.classList.add('on-palkki');
+if(nappi){nappi.addEventListener('click',function(){var auki=top.classList.toggle('auki'); nappi.setAttribute('aria-expanded',auki); nappi.innerHTML=auki?nappi.dataset.kiinni:nappi.dataset.auki; d.body.style.overflow=auki?'hidden':'';});
+ top.addEventListener('click',function(e){if(e.target.closest('nav a')&&top.classList.contains('auki')) nappi.click();});
+ d.addEventListener('keydown',function(e){if(!top.classList.contains('auki')) return; if(e.key==='Escape'){nappi.click();nappi.focus();return;}
+  if(e.key==='Tab'){var f=[].slice.call(top.querySelectorAll('a[href],button')).filter(function(x){return x.offsetParent!==null;}), a=f[0], b=f[f.length-1];
+   if(e.shiftKey&&d.activeElement===a){e.preventDefault();b.focus();} else if(!e.shiftKey&&d.activeElement===b){e.preventDefault();a.focus();}}});}
+// Palvelut-pudotus: Esc sulkee siirtämättä hiirtä tai kohdistusta, ja se aukeaa taas, kun hiiri tai kohdistus palaa (auditti T-14)
+var pv=d.querySelector('.top nav .pv');
+if(pv){var pvAuki=function(){pv.classList.remove('suljettu');};
+ pv.addEventListener('mouseleave',function(){if(!pv.contains(d.activeElement)) pvAuki();});
+ pv.addEventListener('focusout',function(e){if(!pv.contains(e.relatedTarget)) pvAuki();});
+ d.addEventListener('keydown',function(e){if(e.key!=='Escape'||(top&&top.classList.contains('auki'))) return;
+  if(pv.matches(':hover')||pv.contains(d.activeElement)){pv.classList.add('suljettu'); if(pv.contains(d.activeElement)) pv.querySelector('a').focus();}});}
+// ensinäkymän kuvasarja: diat 2+ ladataan vasta ennen vuoroaan (T-25); tauko napista, tekstin päällä olevan hiiren ja kohdistuksen ajaksi
+// sekä silloin, kun ensinäkymä ei näy (T-15)
+var sarja=[].slice.call(d.querySelectorAll('.hero-kuvat img')), pisteet=[].slice.call(d.querySelectorAll('.sarjapisteet span')), i=0;
+var lataa=function(im){if(!im||!im.dataset.src) return; var pk=im.parentNode;
+ if(pk.tagName==='PICTURE') [].forEach.call(pk.querySelectorAll('source[data-srcset]'),function(s){s.srcset=s.dataset.srcset; s.removeAttribute('data-srcset');});
+ if(im.dataset.srcset){im.srcset=im.dataset.srcset; im.removeAttribute('data-srcset');} im.src=im.dataset.src; im.removeAttribute('data-src');};
+if(sarja.length>1 && !vahennetty){var hero=sarja[0].closest('.hero'), tn=d.querySelector('.sarja-tauko'), sOma=false, syyt={}, ajastin=null;
+ var vaihda=function(){var j=(i+1)%sarja.length, n=sarja[j]; if(n.dataset.src||!n.complete){lataa(n); return;}
+  sarja[i].classList.remove('on'); if(pisteet[i]) pisteet[i].classList.remove('on'); i=j; n.classList.add('on'); if(pisteet[i]) pisteet[i].classList.add('on'); lataa(sarja[(i+1)%sarja.length]);};
+ var tila=function(){var seis=sOma||Object.keys(syyt).some(function(k){return syyt[k];}); if(seis&&ajastin){clearInterval(ajastin); ajastin=null;} else if(!seis&&!ajastin) ajastin=setInterval(vaihda,7000);};
+ var syy=function(k,v){syyt[k]=v; tila();};
+ hero.addEventListener('mouseover',function(e){syy('hiiri',!!e.target.closest('.hero .wrap>*'));}); hero.addEventListener('mouseleave',function(){syy('hiiri',false);});
+ hero.addEventListener('focusin',function(e){syy('fokus',!e.target.closest('.sarja-tauko'));}); hero.addEventListener('focusout',function(e){if(!hero.contains(e.relatedTarget)) syy('fokus',false);});
+ if('IntersectionObserver' in window) new IntersectionObserver(function(es){syy('piilo',!es[es.length-1].isIntersecting);}).observe(hero);
+ if(tn){tn.hidden=false; tn.addEventListener('click',function(){sOma=!sOma; tn.classList.toggle('seis',sOma); tn.setAttribute('aria-label',sOma?tn.dataset.jatka:tn.dataset.pysayta); tila();});}
+ window.addEventListener('load',function(){setTimeout(function(){if(!syyt.piilo&&!sOma) lataa(sarja[1]);},1500);});
+ tila();}
+// ilmestyminen
+if(!vahennetty && 'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('nakyy'); io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+ d.querySelectorAll('.ilm').forEach(function(el){io.observe(el);});} else {d.querySelectorAll('.ilm').forEach(function(el){el.classList.add('nakyy');});}
+// kalustovalitsin
+var s=d.getElementById('matkustajat');
+if(s){var out=d.getElementById('maara'), tulos=d.getElementById('tulos'), autot=[].slice.call(d.querySelectorAll('.auto[data-max]'));
+ function paivita(){var n=+s.value, yli=n>60; out.innerHTML=(yli?'yli 60':n)+'<small>matkustajaa</small>';
+  var sopivat=autot.filter(function(a){return +a.dataset.max>=n&&!a.dataset.erikois;}), paras=sopivat.sort(function(a,b){return a.dataset.max-b.dataset.max;})[0];
+  autot.forEach(function(a){var ok=+a.dataset.max>=n; a.classList.toggle('sopii',ok); a.classList.toggle('pieni',!ok); a.classList.toggle('paras',a===paras);});
+  tulos.innerHTML= yli ? tulos.dataset.yli : '<b>'+paras.dataset.nimi+'</b> '+tulos.dataset.sopii;}
+ s.addEventListener('input',paivita); paivita();}
+// kalustosivun näyttely: välilehdet, kuvat ja ryhmän koko
+var nay=d.getElementById('nayttely');
+if(nay){var tabit=[].slice.call(nay.querySelectorAll('[role=tab]')), maara=d.getElementById('n-maara'), nluku=d.getElementById('n-luku'), ntulos=d.getElementById('n-tulos');
+ function valitse(t,fokus){tabit.forEach(function(x){var on=x===t; x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1; d.getElementById(x.getAttribute('aria-controls')).hidden=!on;}); if(fokus) t.focus();}
+ nay.addEventListener('click',function(e){var t=e.target.closest('[role=tab]'); if(t){valitse(t); return;}
+  var pk=e.target.closest('.n-pieni'), pan=e.target.closest('.n-paneeli');
+  if(pk){var iso=pan.querySelector('.n-iso'), img=iso.querySelector('img'), u=pk.querySelector('img');
+   pan.querySelectorAll('.n-pieni').forEach(function(x){x.setAttribute('aria-pressed',x===pk);});
+   if(img.getAttribute('src')!==u.getAttribute('src')){img.classList.add('vaihto'); var valmis=function(){img.classList.remove('vaihto');}; img.onload=valmis; setTimeout(valmis,450);
+    img.srcset=u.srcset; img.src=u.getAttribute('src'); img.alt=u.alt;}
+   iso.dataset.i=pk.dataset.i; iso.setAttribute('aria-label','Suurenna kuva: '+u.alt); return;}
+  var iso2=e.target.closest('.n-iso');
+  if(iso2&&window.katsele){var pp=[].slice.call(pan.querySelectorAll('.n-pieni')); if(!pp.length) pp=[iso2];
+   window.katsele(pp.map(function(x){return {src:x.dataset.iso,alt:x.dataset.alt};}), +iso2.dataset.i||0, iso2);}});
+ nay.querySelector('[role=tablist]').addEventListener('keydown',function(e){var i=tabit.indexOf(d.activeElement); if(i<0) return;
+  var j={ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:tabit.length-1}[e.key]; if(j===undefined) return; e.preventDefault(); valitse(tabit[(j+tabit.length)%tabit.length],true);});
+ if(maara){var tav=tabit.filter(function(t){return !t.dataset.erikois;});
+  var koko=function(){var n=+maara.value, yli=n>60; nluku.innerHTML=(yli?'yli 60':n)+'<small>matkustajaa</small>';
+   var sop=tav.filter(function(t){return +t.dataset.max>=n;})[0]||tav[tav.length-1];
+   // Phase 4 (ostajatesti A): tavaratilatoive näyttää yrityksen oman tiedon isoista tavaratiloista
+   var tavara=!!nay.querySelector('[data-toivevalinnat] input[value="Paljon tavaratilaa"]:checked');
+   ntulos.innerHTML=(yli?ntulos.dataset.yli:'<b>'+sop.dataset.nimi+'</b> '+ntulos.dataset.sopii)+(tavara&&ntulos.dataset.tavara?'<span class="n-tavara">'+ntulos.dataset.tavara+'</span>':'');
+   nay.querySelectorAll('.n-tiedot [data-kone]').forEach(function(b){b.dataset.montako=yli?'':n;});  // ryhmän koko sellaisenaan, myös isompaan kuin välilehden bussi
+   return sop;};
+  maara.addEventListener('input',function(){valitse(koko());}); koko();
+  var tvk=nay.querySelector('[data-toivevalinnat]'); if(tvk) tvk.addEventListener('change',function(){koko();});}
+ // osoite kalusto.html#np-midi (vanhojen bussisivujen ohjaus) avaa sen bussin
+ var ht=/^#n[pt]-[a-z0-9]+$/.test(location.hash)&&d.getElementById('nt-'+location.hash.slice(4));
+ if(ht&&tabit.indexOf(ht)>=0){if(maara&&!ht.dataset.erikois){maara.value=ht.dataset.max; koko();} valitse(ht);
+  var kohde=d.getElementById(location.hash.slice(1)); kohde.style.scrollMarginTop=(kohde.getBoundingClientRect().top-nay.getBoundingClientRect().top+90)+'px';
+  scrollTo(0,nay.getBoundingClientRect().top+scrollY-90);}}
+// kuvien katselin
+var kat=d.getElementById('katselin');
+if(kat&&kat.showModal){var kImg=kat.querySelector('img'), kTeksti=kat.querySelector('.k-teksti'), kLask=kat.querySelector('.k-laskuri'), kLista=[], ki=0, kAvaaja=null, x0=null;
+ var kNayta=function(i){ki=(i+kLista.length)%kLista.length; kImg.src=kLista[ki].src; kImg.alt=kLista[ki].alt; kTeksti.textContent=kLista[ki].alt; kLask.textContent=(ki+1)+' / '+kLista.length; kat.classList.toggle('yksi',kLista.length<2);};
+ window.katsele=function(l,i,avaaja){kLista=l; kAvaaja=avaaja; kNayta(i||0); kat.showModal(); d.body.style.overflow='hidden';};
+ kat.addEventListener('close',function(){d.body.style.overflow=''; if(kAvaaja) kAvaaja.focus();});
+ kat.addEventListener('click',function(e){if(e.target===kat||e.target.closest('.k-sulje')) kat.close(); else if(e.target.closest('.k-edel')) kNayta(ki-1); else if(e.target.closest('.k-seur')) kNayta(ki+1);});
+ kat.addEventListener('keydown',function(e){if(e.key==='ArrowRight') kNayta(ki+1); else if(e.key==='ArrowLeft') kNayta(ki-1);});
+ kat.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+ kat.addEventListener('touchend',function(e){if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50&&kLista.length>1) kNayta(ki+(dx<0?1:-1)); x0=null;});
+ d.addEventListener('click',function(e){var b=e.target.closest('[data-katsele]'); if(!b) return; var r=[].slice.call(d.querySelectorAll('[data-katsele="'+b.dataset.katsele+'"]'));
+  window.katsele(r.map(function(x){return {src:x.dataset.iso,alt:x.dataset.alt};}), r.indexOf(b), b);});}
+// kaupunkibussien video: soi näkyvissä, ei liikettä vähentäville, pysäytettävissä
+var vid=d.getElementById('kaupunki-video'), vn=d.getElementById('video-nappi');
+if(vid&&vn){var oma=false, vt=vn.querySelector('.vn-teksti');
+ var vtila=function(){var soi=!vid.paused; vn.classList.toggle('soi',soi); vt.textContent=soi?'Pysäytä video':'Toista video';};
+ vid.addEventListener('play',vtila); vid.addEventListener('pause',vtila);
+ vn.addEventListener('click',function(){oma=true; if(vid.paused){var pr=vid.play(); if(pr&&pr.catch) pr.catch(function(){});} else vid.pause();});
+ // video ladataan vasta, kun se on ollut näkyvissä 0,7 s (ei ohi vieritettäessä) eikä lainkaan datansäästötilassa (auditti T-25)
+ var saasto=navigator.connection&&navigator.connection.saveData, vviive=null;
+ if(!vahennetty&&!saasto&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(oma) return; clearTimeout(vviive); if(e.isIntersecting){vviive=setTimeout(function(){if(oma) return; var pr=vid.play(); if(pr&&pr.catch) pr.catch(function(){});},700);} else if(!vid.paused) vid.pause();});},{threshold:.35}).observe(vid);}
+ vtila();}
+// Phase 3 (16.11.2026): liukusäädin ei muutu, kun sivua vieritetään sormella sen yli. Pystysuuntainen veto vierittää sivua
+// (touch-action: pan-y) ja arvo palautetaan siihen, mikä se oli ennen kosketusta. Napautus ja vaakaveto säätävät kuten ennen.
+[].forEach.call(d.querySelectorAll('input[type=range]'),function(r){var alku=null, x0=0, y0=0, pysty=false;
+ var palauta=function(){if(alku!==null&&r.value!==alku){r.value=alku; r.dispatchEvent(new Event('input',{bubbles:true}));}};
+ r.style.touchAction='pan-y';
+ r.addEventListener('touchstart',function(e){alku=r.value; x0=e.touches[0].clientX; y0=e.touches[0].clientY; pysty=false;},{passive:true});
+ r.addEventListener('touchmove',function(e){if(alku===null||pysty) return; var dx=Math.abs(e.touches[0].clientX-x0), dy=Math.abs(e.touches[0].clientY-y0); if(dy>10&&dy>dx*1.5){pysty=true; palauta();}},{passive:true});
+ r.addEventListener('input',function(e){if(pysty&&e.isTrusted) palauta();});
+ r.addEventListener('touchcancel',function(){palauta(); alku=null;},{passive:true});
+ r.addEventListener('touchend',function(){if(pysty) palauta(); alku=null; pysty=false;},{passive:true});});
+// Phase 3: tulostus. Vierittämättömät osiot (ilmestymisanimaatio) ja laiskasti ladattavat kuvat näkyvät myös paperilla, ja kysymykset aukeavat.
+window.addEventListener('beforeprint',function(){d.querySelectorAll('.ilm').forEach(function(el){el.classList.add('nakyy');});
+ d.querySelectorAll('img[loading=lazy]').forEach(function(im){im.loading='eager';}); d.querySelectorAll('details').forEach(function(x){if(!x.open){x.open=true; x.dataset.tulostus='1';}});});
+window.addEventListener('afterprint',function(){d.querySelectorAll('details[data-tulostus]').forEach(function(x){x.open=false; x.removeAttribute('data-tulostus');});});
+// Phase 3: lomakkeen kenttäkohtaiset virhetekstit (form[data-tarkista]): teksti kentän alla, aria-invalid, yhteenveto ruudunlukijalle ja kohdistus ensimmäiseen virheeseen
+[].forEach.call(d.querySelectorAll('form[data-tarkista]'),function(f){f.noValidate=true; var ok=f.querySelector('.huom'), yht=f.querySelector('.lomake-virheet');
+ function merkki(x,t){var k=x.closest('.kentta'), s=k.querySelector('.kentta-virhe'); if(!s){s=d.createElement('small'); s.className='kentta-virhe'; s.id='v-'+(f.id||'lomake')+'-'+x.name; k.appendChild(s); x.setAttribute('aria-describedby',s.id);}
+  s.textContent=t||''; s.hidden=!t; k.classList.toggle('virhe',!!t); x.setAttribute('aria-invalid',t?'true':'false'); return !t;}
+ function virhe(x){var v=String(x.value).trim(); if(x.required&&!v) return x.dataset.virhe||'Täyttäkää tämä kenttä.';
+  if(x.type==='email'&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return x.dataset.virheMuoto||'Tarkistakaa sähköpostiosoite.'; return '';}
+ f.addEventListener('input',function(e){var x=e.target; if(x.name&&x.getAttribute('aria-invalid')==='true') merkki(x,virhe(x)); if(ok) ok.hidden=true;});
+ f.addEventListener('submit',function(e){e.preventDefault(); var eka=null, n=0; [].forEach.call(f.elements,function(x){if(!x.name||x.type==='submit') return; if(!merkki(x,virhe(x))){n++; if(!eka) eka=x;}});
+  if(eka){if(yht){yht.textContent=n===1?'Yksi kenttä vaatii korjausta.':n+' kenttää vaatii korjausta.'; yht.hidden=false;} if(ok) ok.hidden=true; eka.focus(); return;}
+  if(yht) yht.hidden=true; f.reset(); if(ok){ok.hidden=false; ok.setAttribute('tabindex','-1'); ok.focus();}});});
+// tarjouskone, tarjousdokumentti ja myynnin näkymä ovat kone.js:ssä
+})();
+// Phase 1 (15.11.2026): en- ja sv-sivun lyhyt tarjouspyyntö (form[data-kv]); sivut eivät lataa kone.js:ää, joten tarkistus on tässä
+(function(){function tanaan(){var t=new Date(); return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");}
+function avain(s){return String(s||"").toLowerCase().replace(/[(),.]/g," ").replace(/\s+/g," ").trim();}
+// Phase 1 (15.11.2026): samat säännöt kuin suomenkielisessä lomakkeessa. Ilman nimeä ja toimivaa sähköpostia pyyntöä ei hyväksytä,
+// mennyttä tai epäkelpoa päivää ei hyväksytä, matkustajamäärä on kokonaisluku 1–999 (isommasta kerrotaan viestissä, ei katkaista),
+// ja yli 60 hengen ryhmästä kerrotaan, että se kulkee usealla bussilla. Virhetekstit ovat sivun kielellä.
+var KV={en:{from:'Tell us where the trip starts.',to:'Tell us the destination.',sama:'The start and the destination are the same.',pvm:'This date has already passed.',pvmVirhe:'Check the date.',
+  pax:'Number of passengers: a whole number, at least 1.',paxIso:'The form takes up to 999 passengers. Please describe a larger group in the message.',name:'Tell us your name.',email:'Check the email address. We reply by email.',
+  iso:'A group of this size travels in several buses. Sales will plan the vehicles for you.',
+  ok:function(f){return 'Thank you, '+f.name+'. Demo: nothing is sent. On the finished website this request ('+f.from+' – '+f.to+', '+f.pax+' passengers) goes straight to sales, and the quote comes to '+f.email+'.';}},
+ sv:{from:'Berätta varifrån resan startar.',to:'Berätta resmålet.',sama:'Start och resmål är samma plats.',pvm:'Datumet har redan passerat.',pvmVirhe:'Kontrollera datumet.',
+  pax:'Antal passagerare: ett heltal, minst 1.',paxIso:'Formuläret tar högst 999 passagerare. Beskriv en större grupp i meddelandet.',name:'Berätta ert namn.',email:'Kontrollera e-postadressen. Vi svarar per e-post.',
+  iso:'En så stor grupp reser med flera bussar. Försäljningen planerar fordonen åt er.',
+  ok:function(f){return 'Tack, '+f.name+'. Demo: ingenting skickas. På den färdiga webbplatsen går förfrågan ('+f.from+' – '+f.to+', '+f.pax+' passagerare) direkt till försäljningen, och offerten kommer till '+f.email+'.';}}};
+[].forEach.call(document.querySelectorAll('form[data-kv]'),function(f){var t=KV[f.dataset.kv]||KV.en, e=f.elements, huom=f.querySelector('.huom'), vihje=f.querySelector('.kv-vihje');
+ if(e.date) e.date.min=tanaan();
+ function merkki(x,teksti){var k=x.closest('.kentta'), s=k.querySelector('.kentta-virhe');
+  if(!s){s=document.createElement('small'); s.className='kentta-virhe'; s.id='kv-'+f.dataset.kv+'-'+x.name; k.appendChild(s); x.setAttribute('aria-describedby',s.id);}
+  s.textContent=teksti||''; s.hidden=!teksti; k.classList.toggle('virhe',!!teksti); x.setAttribute('aria-invalid',teksti?'true':'false'); return !teksti;}
+ function tarkista(){var v={}, a=e.from.value.trim(), b=e.to.value.trim(), px=e.pax.value.trim(), n=Number(px);
+  if(!a) v.from=t.from; if(!b) v.to=t.to; else if(a&&avain(a)===avain(b)) v.to=t.sama;
+  if(e.date.validity&&e.date.validity.badInput) v.date=t.pvmVirhe; else if(e.date.value&&e.date.value<tanaan()) v.date=t.pvm;
+  if(!/^\d+$/.test(px)||n<1) v.pax=t.pax; else if(n>999) v.pax=t.paxIso;
+  if(!e.name.value.trim()) v.name=t.name; if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.email.value.trim())) v.email=t.email;
+  return v;}
+ f.addEventListener('input',function(ev){var x=ev.target; if(x.name&&x.getAttribute('aria-invalid')==='true') merkki(x,tarkista()[x.name]||''); huom.hidden=true;
+  var n=Number(e.pax.value); vihje.hidden=!(/^\d+$/.test(e.pax.value.trim())&&n>60&&n<=999); if(!vihje.hidden) vihje.textContent=t.iso;});
+ f.addEventListener('submit',function(ev){ev.preventDefault(); var v=tarkista(), eka=null;
+  ['from','to','date','pax','name','email'].forEach(function(k){if(!merkki(e[k],v[k]||'')&&!eka) eka=e[k];});
+  if(eka){huom.hidden=true; eka.focus(); return;}
+  huom.textContent=t.ok({name:e.name.value.trim(),from:e.from.value.trim(),to:e.to.value.trim(),pax:e.pax.value.trim(),email:e.email.value.trim()});
+  huom.hidden=false; f.reset(); vihje.hidden=true; huom.focus();});});
+})();
+</script>
+<script src="kone.js" defer></script>
+</body>
+</html>
