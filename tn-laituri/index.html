@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0D0B22">
+<title>Laiturilaskuri – TN-Laituri (konseptidemo)</title>
+<meta name="description" content="Epävirallinen konseptidemo: TN-Laiturin laiturilaskuri. Ei TN-Laiturin virallinen sivusto.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%232B2566%27/%3E%3Cpath d=%27M5 19h22M8 19v5M24 19v5M5 15h22%27 fill=%27none%27 stroke=%27%23F28A1C%27 stroke-width=%272.4%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<style>
+  /* Demon isäntäsivu: laskuri koko ikkunan kokoisena. Tunnus, otsikko ja demopalkki (attribuutti demo) ovat laskurin sisällä. */
+  html, body { height: 100%; margin: 0; }
+  body { background: #0D0B22; overflow: hidden; }
+</style>
+</head>
+<body>
+<tn-laituri-laskuri id="laskuri" demo style="display:block;height:100dvh"></tn-laituri-laskuri>
+<script src="tn-laituri-laskuri.js"></script>
+<script>
+  // Demon isäntäsivu: tarjouspyyntö-tapahtuma talteen vain tälle sivulle (mitään ei lähetetä eikä tallenneta).
+  document.getElementById('laskuri').addEventListener('tarjouspyynto', function (e) { window.viimeisinTarjouspyynto = e.detail; });
+</script>
+</body>
+</html>
