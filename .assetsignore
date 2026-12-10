@@ -1,0 +1,11 @@
+# Ei julkaista verkkoon
+.*
+node_modules
+/worker
+/docs
+/wrangler.jsonc
+/README.md
+/CNAME
+/package.json
+/package-lock.json
+*.map
